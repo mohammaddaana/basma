@@ -382,8 +382,8 @@ const Parse = (() => {
     }
     const uniq = a => [...new Map(a.map(x => [norm(typeof x === 'string' ? x : JSON.stringify(x)), x])).values()];
     for (const k of ['skills', 'certs', 'courses', 'hobbies']) d[k] = uniq(d[k]);
-    if (d.lang === 'ar' && d.langs.length && d.langs[0].name === 'العربية' && !d.langs[0].level) d.langs[0].level = 'اللغة الأم';
-    if (d.lang === 'en' && d.langs.length && d.langs[0].name === 'Arabic' && !d.langs[0].level) d.langs[0].level = 'Native';
+    // Every language gets a level: Arabic is the mother tongue, others default to intermediate.
+    d.langs.forEach(l => { if (!l.level && /^(?:العربية|Arabic)$/.test(l.name)) l.level = d.lang === 'ar' ? 'اللغة الأم' : 'Native'; else if (!l.level && LANGS.some(x => x[1] === l.name || x[2] === l.name)) l.level = d.lang === 'ar' ? 'متوسط' : 'Intermediate'; });
     for (const e of d.edu) {
       const n = norm(e.degree); if (DEGFIX[n]) e.degree = DEGFIX[n];
       if (d.lang === 'ar' && e.org && R(`^${UNI}$`).test(e.org) && isAr(e.org)) e.org = 'جامعة ' + e.org;

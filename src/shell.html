@@ -137,7 +137,7 @@ input,textarea,select{min-width:0}
 .scanline{display:none;position:absolute;left:var(--sl,0);width:var(--sw,100%);top:var(--st,0);height:60px;margin-top:-30px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 28%,transparent) 50%,transparent);pointer-events:none;z-index:5}
 .scanline::after{content:"";position:absolute;inset-inline:0;top:29px;height:2px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
 .canvas.scanning .scanline{display:block}
-.grip{display:none;position:absolute;z-index:7;width:22px;height:22px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mut);font-size:13px;letter-spacing:-3px;cursor:grab;touch-action:none;box-shadow:var(--shadow);padding:0}.grip:hover,.grip:active{color:var(--acc);border-color:var(--acc)}.grip:active{cursor:grabbing}
+.grip{display:none;position:absolute;z-index:7;width:28px;height:28px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mut);font-size:13px;letter-spacing:-3px;cursor:grab;touch-action:none;box-shadow:var(--shadow);padding:0}.grip:hover,.grip:active{color:var(--acc);border-color:var(--acc)}.grip:active{cursor:grabbing}
 .dropline{display:none;position:absolute;z-index:6;height:4px;border-radius:2px;background:var(--acc);box-shadow:0 0 10px var(--acc);pointer-events:none}
 .page .dragging{opacity:.35}
 .page .glow{border-radius:4px;animation:glow 1s ease-in-out 3;position:relative;z-index:2}

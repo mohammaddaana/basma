@@ -816,9 +816,16 @@ function showGrip(b) {
   if (drag) return;
   hoverB = b; if (!b) { grip.style.display = 'none'; return; }
   const r = inCanvas(b.el.getBoundingClientRect()), rtl = doc.lang === 'ar';
-  grip.title = t('dragHint'); grip.style.cssText = `display:flex;top:${r.y}px;left:${rtl ? r.x + r.w + 4 : r.x - 26}px`;
+  grip.title = t('dragHint'); grip.style.cssText = `display:flex;top:${r.y}px;left:${rtl ? r.x + r.w + 2 : r.x - 30}px`;
 }
-$('#canvas').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && e.target !== grip) showGrip(blockOf(e.target)); });
+let gripT = 0;
+$('#canvas').addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || e.target === grip || drag) return;
+  const b = blockOf(e.target); clearTimeout(gripT);
+  if (b) showGrip(b); else if (!e.target.closest('#sheets')) gripT = setTimeout(() => showGrip(null), 900);
+});
+$('#canvas').addEventListener('pointerleave', () => { clearTimeout(gripT); gripT = setTimeout(() => showGrip(null), 900); });
+grip.addEventListener('pointerenter', () => clearTimeout(gripT));
 $('#canvas').addEventListener('pointerdown', e => { if (e.target !== grip && e.pointerType !== 'mouse') showGrip(blockOf(e.target)); });
 grip.addEventListener('pointerdown', e => {
   if (!hoverB) return; e.preventDefault(); grip.setPointerCapture(e.pointerId);

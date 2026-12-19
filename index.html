@@ -140,7 +140,7 @@ input,textarea,select{min-width:0}
 .scanline{display:none;position:absolute;left:var(--sl,0);width:var(--sw,100%);top:var(--st,0);height:60px;margin-top:-30px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 28%,transparent) 50%,transparent);pointer-events:none;z-index:5}
 .scanline::after{content:"";position:absolute;inset-inline:0;top:29px;height:2px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
 .canvas.scanning .scanline{display:block}
-.grip{display:none;position:absolute;z-index:7;width:22px;height:22px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mut);font-size:13px;letter-spacing:-3px;cursor:grab;touch-action:none;box-shadow:var(--shadow);padding:0}.grip:hover,.grip:active{color:var(--acc);border-color:var(--acc)}.grip:active{cursor:grabbing}
+.grip{display:none;position:absolute;z-index:7;width:28px;height:28px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mut);font-size:13px;letter-spacing:-3px;cursor:grab;touch-action:none;box-shadow:var(--shadow);padding:0}.grip:hover,.grip:active{color:var(--acc);border-color:var(--acc)}.grip:active{cursor:grabbing}
 .dropline{display:none;position:absolute;z-index:6;height:4px;border-radius:2px;background:var(--acc);box-shadow:0 0 10px var(--acc);pointer-events:none}
 .page .dragging{opacity:.35}
 .page .glow{border-radius:4px;animation:glow 1s ease-in-out 3;position:relative;z-index:2}
@@ -1521,9 +1521,16 @@ function showGrip(b) {
   if (drag) return;
   hoverB = b; if (!b) { grip.style.display = 'none'; return; }
   const r = inCanvas(b.el.getBoundingClientRect()), rtl = doc.lang === 'ar';
-  grip.title = t('dragHint'); grip.style.cssText = `display:flex;top:${r.y}px;left:${rtl ? r.x + r.w + 4 : r.x - 26}px`;
+  grip.title = t('dragHint'); grip.style.cssText = `display:flex;top:${r.y}px;left:${rtl ? r.x + r.w + 2 : r.x - 30}px`;
 }
-$('#canvas').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && e.target !== grip) showGrip(blockOf(e.target)); });
+let gripT = 0;
+$('#canvas').addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || e.target === grip || drag) return;
+  const b = blockOf(e.target); clearTimeout(gripT);
+  if (b) showGrip(b); else if (!e.target.closest('#sheets')) gripT = setTimeout(() => showGrip(null), 900);
+});
+$('#canvas').addEventListener('pointerleave', () => { clearTimeout(gripT); gripT = setTimeout(() => showGrip(null), 900); });
+grip.addEventListener('pointerenter', () => clearTimeout(gripT));
 $('#canvas').addEventListener('pointerdown', e => { if (e.target !== grip && e.pointerType !== 'mouse') showGrip(blockOf(e.target)); });
 grip.addEventListener('pointerdown', e => {
   if (!hoverB) return; e.preventDefault(); grip.setPointerCapture(e.pointerId);

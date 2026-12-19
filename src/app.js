@@ -508,6 +508,29 @@ async function onlineTr(q, sl, tl) {
   const j = await r.json(); if (j.responseStatus != 200) throw 'fail';
   return j.responseData.translatedText;
 }
+// Arabic names are spelled out in Latin letters, never translated by meaning.
+const NAMES = Object.fromEntries(('محمد Mohammad|احمد Ahmad|محمود Mahmoud|علي Ali|عمر Omar|خالد Khaled|يوسف Yousef|ابراهيم Ibrahim|عبدالله Abdullah|عبدالرحمن Abdulrahman|حسن Hasan|حسين Hussein|مصطفى Mustafa|سعيد Saeed|سامي Sami|ساره Sarah|فاطمه Fatima|مريم Mariam|نور Noor|رنا Rana|روان Rawan|ليلى Layla|هند Hind|زيد Zaid|ياسر Yaser|طارق Tareq|فادي Fadi|رامي Rami|هاني Hani|وليد Waleed|ماهر Maher|انس Anas|معاذ Moath|بلال Bilal|حمزه Hamzeh|عمار Ammar|سلمى Salma|دانا Dana|لينا Lina|ايه Aya|هبه Heba|رهف Rahaf|شهد Shahad|جود Joud|تالا Tala|ريم Reem|منى Mona|سلطان Sultan|فيصل Faisal|ناصر Nasser|صالح Saleh|جمال Jamal|كريم Kareem|عادل Adel|مالك Malek|دعنا Daana|ابو Abu|بن Bin|بنت Bint|عيسى Issa|موسى Mousa|سليمان Suleiman|راشد Rashed|سالم Salem|عثمان Othman|زياد Ziad|نادر Nader|بشار Bashar|غيث Ghaith|ليث Laith|قيس Qais|اسامه Osama|حمد Hamad|سيف Saif|يزن Yazan|يزيد Yazeed|محمد Mohammad|امل Amal|اسراء Israa|الاء Alaa|دعاء Duaa|رغد Raghad|ديما Dima|لما Lama|جنى Jana|هيا Haya|بيان Bayan|سجى Saja|عبير Abeer|نسرين Nisreen|خديجه Khadija|عائشه Aisha|زينب Zainab').split('|').map(x => x.split(' ')));
+const LAT = { ا: 'a', أ: 'a', إ: 'i', آ: 'aa', ب: 'b', ت: 't', ث: 'th', ج: 'j', ح: 'h', خ: 'kh', د: 'd', ذ: 'th', ر: 'r', ز: 'z', س: 's', ش: 'sh', ص: 's', ض: 'd', ط: 't', ظ: 'z', ع: 'a', غ: 'gh', ف: 'f', ق: 'q', ك: 'k', ل: 'l', م: 'm', ن: 'n', ه: 'h', ة: 'a', و: 'o', ي: 'i', ى: 'a', ء: '', ئ: 'e', ؤ: 'o' };
+const VOW = new Set(['ا', 'أ', 'إ', 'آ', 'ع', 'و', 'ي', 'ى', 'ة', 'ء']);
+function translit(name) {
+  const key = w => w.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى$/, 'ى');
+  const word = w => {
+    if (NAMES[key(w)]) return NAMES[key(w)];
+    if (/^عبد(?=\S)/.test(w)) return 'Abdul' + word(w.slice(3).replace(/^ال/, '')).toLowerCase();
+    let pre = ''; if (/^ال\S{2,}/.test(w)) { pre = 'Al-'; w = w.slice(2); if (NAMES[key(w)]) return pre + NAMES[key(w)]; }
+    const ch = [...w]; let out = '';
+    ch.forEach((c, i) => {
+      const n = ch[i + 1];
+      if (c === 'و') out += i === 0 ? 'w' : VOW.has(ch[i - 1]) ? 'w' : 'ou';
+      else if (c === 'ي') out += i === 0 ? 'y' : n && VOW.has(n) ? 'y' : 'i';
+      else out += LAT[c] ?? c;
+      if (!VOW.has(c) && n && (!VOW.has(n) || n === 'ع') && n !== 'ة' && i < ch.length - 1) out += 'a';
+    });
+    out = out.replace(/aaa+/g, 'aa').replace(/^a(?=a)/, '');
+    return pre + out.charAt(0).toUpperCase() + out.slice(1);
+  };
+  return name.trim().split(/\s+/).map(w => AR_RE.test(w) ? word(w) : w).join(' ');
+}
 async function translateDoc() {
   const from = doc.lang, to = from === 'ar' ? 'en' : 'ar';
   const copy = JSON.parse(JSON.stringify(doc)); Object.assign(copy, { id: uid(), lang: to, titles: {}, imported: false, name: (doc.name || doc.p.name || t('untitled')).replace(/\s*\((?:English|عربي)\)/g, '').trim() + (to === 'en' ? ' (English)' : ' (عربي)') });
@@ -519,6 +542,7 @@ async function translateDoc() {
   const walk = (o, base) => Object.entries(o).forEach(([k, v]) => { const p = base ? base + '.' + k : k; if (typeof v === 'string') { if (has(v)) paths.push(p); } else if (v && typeof v === 'object') walk(v, p); });
   walk({ p: copy.p, summary: copy.summary, exp: copy.exp, edu: copy.edu, projects: copy.projects, skills: copy.skills, certs: copy.certs, courses: copy.courses, langs: copy.langs, hobbies: copy.hobbies }, '');
   paths.forEach(p => { const v = getP(copy, p), m = term(v); if (m) setP(copy, p, m); });
+  if (from === 'ar' && has(copy.p.name)) copy.p.name = translit(copy.p.name);
   paths.splice(0, paths.length, ...paths.filter(p => p === 'p.name' || (!KEEP.test(p) && !proper(getP(copy, p)))));
   const srcRe = from === 'ar' ? AR_RE : /[A-Za-z]{3}/;
   const todo = paths.filter(p => srcRe.test(getP(copy, p)) && !/^(?:p\.(?:email|phone|link))$/.test(p));

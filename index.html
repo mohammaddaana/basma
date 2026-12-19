@@ -212,6 +212,8 @@ details summary{cursor:pointer;font-weight:600;font-size:13px}
 .sample p{margin:0}
 .df .btn.ghost{margin-inline-end:auto;border-color:transparent;color:var(--acc)}
 .df .btn.ghost.on{background:var(--soft)}
+.intk .df{flex-wrap:nowrap}
+@media (max-width:480px){.intk .df{gap:6px;padding:10px 12px}.intk .df .btn{flex:1 1 auto;padding:8px 6px;font-size:12.5px;gap:4px;margin:0}.intk .df .btn svg.i{width:15px;height:15px}}
 .page .ct [data-f="p.email"],.page .ct [data-f="p.phone"],.page .ct [data-f="p.link"]{direction:ltr;unicode-bidi:isolate}
 .tag{font-size:10.5px;border-radius:20px;padding:0 6px;background:var(--soft);color:var(--acc);margin-inline-start:4px}
 .toast{position:fixed;bottom:84px;inset-inline:0;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;z-index:200;font-size:13px;box-shadow:var(--shadow)}
@@ -1214,7 +1216,7 @@ function openDoc(id) { store.cur = id; doc = store.docs[id]; doc.cust ||= {}; un
 function showIntake() {
   const m = modal(t('writeTitle'), `<p style="margin:0;color:var(--mut)">${t('writeHint')}</p><textarea id="intakeText" dir="auto" rows="11" placeholder="${esc(t('writePh'))}">${esc(ui.draft || '')}</textarea><div id="sampleBox" class="sample" hidden><b>${t('sampleT')}</b><p dir="auto">${t('sampleTx')}</p></div><p style="margin:0;font-size:12px;color:var(--mut)">${ic('check')} ${t('privacy')}</p>`,
     `<button class="btn ghost" data-act="sample">${ic('file')}${t('sampleBtn')}</button><button class="btn" data-act="upload">${ic('upload')}${t('uploadCv')}</button><button class="btn pri" data-act="build">${ic('spark')}${t('build')}</button>`);
-  m.querySelector('.dlg').classList.add('wide'); setTimeout(() => $('#intakeText')?.focus(), 30);
+  m.querySelector('.dlg').classList.add('wide', 'intk'); setTimeout(() => $('#intakeText')?.focus(), 30);
 }
 function newDoc(lang = ui.lang) { const d = blank(lang); store.docs[d.id] = d; openDoc(d.id); return d; }
 function openSec(s, scroll = true) {

@@ -426,7 +426,7 @@ function openDoc(id) { store.cur = id; doc = store.docs[id]; doc.cust ||= {}; un
 function showIntake() {
   const m = modal(t('writeTitle'), `<p style="margin:0;color:var(--mut)">${t('writeHint')}</p><textarea id="intakeText" dir="auto" rows="11" placeholder="${esc(t('writePh'))}">${esc(ui.draft || '')}</textarea><div id="sampleBox" class="sample" hidden><b>${t('sampleT')}</b><p dir="auto">${t('sampleTx')}</p></div><p style="margin:0;font-size:12px;color:var(--mut)">${ic('check')} ${t('privacy')}</p>`,
     `<button class="btn ghost" data-act="sample">${ic('file')}${t('sampleBtn')}</button><button class="btn" data-act="upload">${ic('upload')}${t('uploadCv')}</button><button class="btn pri" data-act="build">${ic('spark')}${t('build')}</button>`);
-  m.querySelector('.dlg').classList.add('wide'); setTimeout(() => $('#intakeText')?.focus(), 30);
+  m.querySelector('.dlg').classList.add('wide', 'intk'); setTimeout(() => $('#intakeText')?.focus(), 30);
 }
 function newDoc(lang = ui.lang) { const d = blank(lang); store.docs[d.id] = d; openDoc(d.id); return d; }
 function openSec(s, scroll = true) {

@@ -340,7 +340,8 @@ function glow(s, q) {
   if (!els.length) els = [pg.querySelector(`section[data-s="${s}"]`) || pg.querySelector('.page')].filter(Boolean);
   if (!els.length) return;
   els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
-  els.forEach(e => { e.classList.remove('glow'); void e.offsetWidth; e.classList.add('glow'); setTimeout(() => e.classList.remove('glow'), 2600); });
+  const keys = els.map(e => [e.querySelector('[data-f]')?.dataset.f || e.dataset.f, e.dataset.s]);
+  setTimeout(() => keys.forEach(([f, sec]) => { const e = f ? $(`#sheets [data-f="${f}"]`)?.closest('.it, li, p, h1') || $(`#sheets [data-f="${f}"]`) : $(`#sheets section[data-s="${sec}"]`) || $('#sheets .page'); if (!e) return; e.classList.remove('glow'); void e.offsetWidth; e.classList.add('glow'); setTimeout(() => e.classList.remove('glow'), 3200); }), 450);
 }
 function scanCV() {
   const cv = $('#canvas'); if (innerWidth <= 760 && ui.view !== 'preview') { ui.view = 'preview'; applyUI(); layout(); }
@@ -357,18 +358,9 @@ function scanCV() {
   };
   requestAnimationFrame(step);
 }
-// The report sits exactly over the visible A4 page (desktop), so it reads like a scan result.
-function placeCheck() {
-  const d = $('.dlg.chk'), pg = $('#sheets .page'); if (!d || !pg) return;
-  if (innerWidth <= 760) { d.style.cssText = ''; return; }
-  const a = pg.getBoundingClientRect(), c = $('#canvas').getBoundingClientRect();
-  const l = Math.max(a.left, c.left), t = Math.max(a.top, c.top), r = Math.min(a.right, c.right), b = Math.min(a.bottom, c.bottom - 76);
-  d.style.cssText = `position:fixed;left:${l}px;top:${t}px;width:${Math.max(r - l, 420)}px;height:${b - t}px;max-height:none`;
-}
-addEventListener('resize', placeCheck);
 function showCheck() {
   modal(t('check'), `<div id="checkBox"></div><div class="sh">${t('job')}</div><textarea id="jobText" dir="auto" rows="4" placeholder="${esc(t('jobPh'))}">${esc(ui.job)}</textarea><div id="jobBox"></div><button class="btn ghost" data-act="atsview">${ic('file')}${T[ui.lang].ck.atsView}</button>`).querySelector('.dlg').classList.add('chk');
-  placeCheck(); renderCheck();
+  renderCheck();
 }
 const SECNAME = s => s === 'p' ? t('personal') : secTitle(s);
 function renderCheck() {

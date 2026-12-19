@@ -140,8 +140,8 @@ input,textarea,select{min-width:0}
 .scanline{display:none;position:absolute;left:var(--sl,0);width:var(--sw,100%);top:var(--st,0);height:60px;margin-top:-30px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 28%,transparent) 50%,transparent);pointer-events:none;z-index:5}
 .scanline::after{content:"";position:absolute;inset-inline:0;top:29px;height:2px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
 .canvas.scanning .scanline{display:block}
-.page .glow{border-radius:4px;animation:glow 2.6s ease-out}
-@keyframes glow{0%,55%{background:#f59e0b2e;box-shadow:0 0 0 3px #f59e0bb3,0 0 22px #f59e0b99}100%{background:transparent;box-shadow:0 0 0 3px transparent}}
+.page .glow{border-radius:4px;animation:glow 1s ease-in-out 3;position:relative;z-index:2}
+@keyframes glow{0%,100%{background:#f59e0b14;box-shadow:0 0 0 2px #f59e0b66}50%{background:#f59e0b40;box-shadow:0 0 0 4px #f59e0b,0 0 26px #f59e0bcc}}
 @media screen{[data-theme=dark] .page{box-shadow:0 0 0 1px #ffffff1a,0 10px 34px #000c,0 0 48px color-mix(in srgb,var(--acc) 14%,transparent)}}
 .canvas{container-type:size}
 .fab{position:absolute;bottom:18px;inset-inline-end:18px;z-index:6;display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;padding-inline:6px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#000));color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 28px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .15s,box-shadow .15s}
@@ -1042,7 +1042,8 @@ function glow(s, q) {
   if (!els.length) els = [pg.querySelector(`section[data-s="${s}"]`) || pg.querySelector('.page')].filter(Boolean);
   if (!els.length) return;
   els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
-  els.forEach(e => { e.classList.remove('glow'); void e.offsetWidth; e.classList.add('glow'); setTimeout(() => e.classList.remove('glow'), 2600); });
+  const keys = els.map(e => [e.querySelector('[data-f]')?.dataset.f || e.dataset.f, e.dataset.s]);
+  setTimeout(() => keys.forEach(([f, sec]) => { const e = f ? $(`#sheets [data-f="${f}"]`)?.closest('.it, li, p, h1') || $(`#sheets [data-f="${f}"]`) : $(`#sheets section[data-s="${sec}"]`) || $('#sheets .page'); if (!e) return; e.classList.remove('glow'); void e.offsetWidth; e.classList.add('glow'); setTimeout(() => e.classList.remove('glow'), 3200); }), 450);
 }
 function scanCV() {
   const cv = $('#canvas'); if (innerWidth <= 760 && ui.view !== 'preview') { ui.view = 'preview'; applyUI(); layout(); }
@@ -1059,18 +1060,9 @@ function scanCV() {
   };
   requestAnimationFrame(step);
 }
-// The report sits exactly over the visible A4 page (desktop), so it reads like a scan result.
-function placeCheck() {
-  const d = $('.dlg.chk'), pg = $('#sheets .page'); if (!d || !pg) return;
-  if (innerWidth <= 760) { d.style.cssText = ''; return; }
-  const a = pg.getBoundingClientRect(), c = $('#canvas').getBoundingClientRect();
-  const l = Math.max(a.left, c.left), t = Math.max(a.top, c.top), r = Math.min(a.right, c.right), b = Math.min(a.bottom, c.bottom - 76);
-  d.style.cssText = `position:fixed;left:${l}px;top:${t}px;width:${Math.max(r - l, 420)}px;height:${b - t}px;max-height:none`;
-}
-addEventListener('resize', placeCheck);
 function showCheck() {
   modal(t('check'), `<div id="checkBox"></div><div class="sh">${t('job')}</div><textarea id="jobText" dir="auto" rows="4" placeholder="${esc(t('jobPh'))}">${esc(ui.job)}</textarea><div id="jobBox"></div><button class="btn ghost" data-act="atsview">${ic('file')}${T[ui.lang].ck.atsView}</button>`).querySelector('.dlg').classList.add('chk');
-  placeCheck(); renderCheck();
+  renderCheck();
 }
 const SECNAME = s => s === 'p' ? t('personal') : secTitle(s);
 function renderCheck() {

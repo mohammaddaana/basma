@@ -139,8 +139,10 @@ input,textarea,select{min-width:0}
 .canvas{position:relative}
 .scanline{display:none;position:absolute;left:var(--sl,0);width:var(--sw,100%);top:var(--st,0);height:60px;margin-top:-30px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 28%,transparent) 50%,transparent);pointer-events:none;z-index:5}
 .scanline::after{content:"";position:absolute;inset-inline:0;top:29px;height:2px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
-.canvas.scanning .scanline{display:block;animation:scan 2.8s ease-in-out}
-@keyframes scan{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(var(--sh,100cqh))}}
+.canvas.scanning .scanline{display:block}
+.page .glow{border-radius:4px;animation:glow 2.6s ease-out}
+@keyframes glow{0%,55%{background:#f59e0b2e;box-shadow:0 0 0 3px #f59e0bb3,0 0 22px #f59e0b99}100%{background:transparent;box-shadow:0 0 0 3px transparent}}
+@media screen{[data-theme=dark] .page{box-shadow:0 0 0 1px #ffffff1a,0 10px 34px #000c,0 0 48px color-mix(in srgb,var(--acc) 14%,transparent)}}
 .canvas{container-type:size}
 .fab{position:absolute;bottom:18px;inset-inline-end:18px;z-index:6;display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;padding-inline:6px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#000));color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 28px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .15s,box-shadow .15s}
 .fab .fi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff2e}
@@ -1003,7 +1005,7 @@ function strings(d) {
 }
 const isJunk = x => !has(x.start) && !has(x.end) && !has(x.org) && !x.bullets.some(has);
 function checks() {
-  const c = T[ui.lang].ck, out = [], add = (lvl, msg, s) => out.push({ lvl, msg, s });
+  const c = T[ui.lang].ck, out = [], add = (lvl, msg, s, q) => out.push({ lvl, msg, s, q });
   const vis = s => !doc.hidden.includes(s);
   if (!has(doc.p.name)) add('bad', c.name, 'p');
   if (!has(doc.p.title)) add('warn', c.title, 'p');
@@ -1011,34 +1013,51 @@ function checks() {
   if (vis('summary')) { const w = doc.summary.split(/\s+/).filter(Boolean).length; if (!w) add('warn', c.summary, 'summary'); else if (w > 90) add('warn', c.summaryLong, 'summary'); }
   if (!doc.exp.length && !doc.edu.length) add('bad', c.expEdu, 'exp');
   const junk = doc.exp.filter(isJunk);
-  if (vis('exp') && junk.length) out.push({ lvl: 'bad', msg: `${junk.length} ${c.junk}: ${junk.slice(0, 3).map(x => x.role || x.org).join('، ')}…`, s: 'exp', fix: 'dropjunk', fixT: c.junkFix });
-  if (vis('exp')) doc.exp.filter(x => !isJunk(x)).forEach(x => { const n = x.role || x.org || '…', miss = []; if (!has(x.role)) miss.push(c.role); if (!has(x.start) && !has(x.end)) miss.push(c.dates); if (!has(x.org)) miss.push(c.org); if (miss.length) add('warn', `${miss.join(c.and)}: ${n}`, 'exp'); const lb = x.bullets.filter(b => b.split(/\s+/).length > 32).length; if (lb) add('warn', `${c.longB} (${lb}): ${n}`, 'exp'); });
+  if (vis('exp') && junk.length) out.push({ lvl: 'bad', msg: `${junk.length} ${c.junk}: ${junk.slice(0, 3).map(x => x.role || x.org).join('، ')}…`, s: 'exp', q: junk.map(x => x.role || x.org).filter(has).join('\n'), fix: 'dropjunk', fixT: c.junkFix });
+  if (vis('exp')) doc.exp.filter(x => !isJunk(x)).forEach(x => { const n = x.role || x.org || '…', miss = []; if (!has(x.role)) miss.push(c.role); if (!has(x.start) && !has(x.end)) miss.push(c.dates); if (!has(x.org)) miss.push(c.org); if (miss.length) add('warn', `${miss.join(c.and)}: ${n}`, 'exp', x.role || x.org); const lb = x.bullets.filter(b => b.split(/\s+/).length > 32).length; if (lb) add('warn', `${c.longB} (${lb}): ${n}`, 'exp', x.bullets.find(b => b.split(/\s+/).length > 32)); });
   if (vis('skills') && doc.skills.length < 3) add('warn', c.skills, 'skills');
   const foreign = doc.lang === 'en' ? AR_RE : null;
   const fs = foreign ? strings(doc).filter(([v]) => foreign.test(v)) : [];
-  if (fs.length) add('bad', `${c.foreign} (${fs.length}): ${fs.slice(0, 3).map(([v]) => `«${v.slice(0, 30)}»`).join('، ')}`, fs[0][1]);
+  if (fs.length) add('bad', `${c.foreign} (${fs.length}): ${fs.slice(0, 3).map(([v]) => `«${v.slice(0, 30)}»`).join('، ')}`, fs[0][1], fs.map(([v]) => v).join('\n'));
   if (pages > 2) add('warn', c.pages, 'exp');
   // ATS: layouts and text that hiring systems misread.
   if (doc.template === 'modern') out.push({ lvl: 'warn', msg: c.atsCols, s: 'p', fix: 'atsclassic', fixT: c.atsColsFix });
-  doc.order.filter(s => vis(s) && !isC(s) && has(doc.titles[s]) && Parse.norm(doc.titles[s].trim()) !== Parse.norm(L()[s] || '')).forEach(s => add('warn', `${c.atsTitle}: «${doc.titles[s]}»`, s));
+  doc.order.filter(s => vis(s) && !isC(s) && has(doc.titles[s]) && Parse.norm(doc.titles[s].trim()) !== Parse.norm(L()[s] || '')).forEach(s => add('warn', `${c.atsTitle}: «${doc.titles[s]}»`, s, doc.titles[s]));
   const sym = strings(doc).find(([v]) => /[\p{Extended_Pictographic}\u2600-\u27BF\uE000-\uF8FF]/u.test(v));
-  if (sym) add('warn', `${c.atsSym}: «${sym[0].slice(0, 30)}»`, sym[1]);
+  if (sym) add('warn', `${c.atsSym}: «${sym[0].slice(0, 30)}»`, sym[1], sym[0]);
   const stray = Object.entries(doc.p).find(([, v]) => /^[I|l¦]\s|\s[I|l¦]$|^[I|l¦]$/.test(String(v).trim()));
-  if (stray) add('warn', `${c.atsStray}: «${stray[1]}»`, 'p');
+  if (stray) add('warn', `${c.atsStray}: «${stray[1]}»`, 'p', stray[1]);
   const long = [...doc.exp.flatMap(x => [x.role, x.org, x.loc, x.start, x.end].map(v => [v, 'exp'])), ...doc.edu.flatMap(x => [x.degree, x.org, x.grade, x.start, x.end].map(v => [v, 'edu']))].find(([v]) => has(v) && v.split(/\s+/).length > 12);
-  if (long) add('warn', `${c.atsLong}: «${long[0].slice(0, 40)}…»`, long[1]);
+  if (long) add('warn', `${c.atsLong}: «${long[0].slice(0, 40)}…»`, long[1], long[0]);
   const score = Math.max(0, 100 - out.filter(x => x.lvl === 'bad').length * 15 - out.filter(x => x.lvl === 'warn').length * 5);
   return { out, score };
 }
 // The issues that change how a hiring system reads the CV (style tips left out).
 function atsIssues() { const c = T[ui.lang].ck, skip = [c.summary, c.summaryLong, c.skills, c.pages, c.title]; return checks().out.filter(x => !skip.includes(x.msg) && !x.msg.startsWith(c.longB)); }
-const issuesHTML = out => `<ul class="issues">${out.map(x => `<li class="${x.lvl}" data-act="goto" data-s="${x.s}"><small>${esc(SECNAME(x.s))}</small><span>${esc(x.msg)}</span>${x.fix ? `<button class="btn sm" data-act="${x.fix}">${esc(x.fixT)}</button>` : ''}</li>`).join('')}</ul>`;
+const issuesHTML = out => `<ul class="issues">${out.map(x => `<li class="${x.lvl}" data-act="goto" data-s="${x.s}" data-q="${esc(x.q || '')}"><small>${esc(SECNAME(x.s))}</small><span>${esc(x.msg)}</span>${x.fix ? `<button class="btn sm" data-act="${x.fix}">${esc(x.fixT)}</button>` : ''}</li>`).join('')}</ul>`;
+// Finds what an issue is about on the page (by its text, else its section), scrolls to it and makes it glow.
+function glow(s, q) {
+  const pg = $('#sheets'), leaf = t => [...pg.querySelectorAll('*')].filter(e => e.textContent.includes(t) && ![...e.children].some(k => k.textContent.includes(t)));
+  let els = (q || '').split('\n').filter(Boolean).flatMap(t => leaf(t.trim()).slice(0, 1)).map(e => e.closest('.it, li, p, h1') || e);
+  if (!els.length) els = [pg.querySelector(`section[data-s="${s}"]`) || pg.querySelector('.page')].filter(Boolean);
+  if (!els.length) return;
+  els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+  els.forEach(e => { e.classList.remove('glow'); void e.offsetWidth; e.classList.add('glow'); setTimeout(() => e.classList.remove('glow'), 2600); });
+}
 function scanCV() {
   const cv = $('#canvas'); if (innerWidth <= 760 && ui.view !== 'preview') { ui.view = 'preview'; applyUI(); layout(); }
-  const a = $('#sheets .page').getBoundingClientRect(), c = cv.getBoundingClientRect(), top = Math.max(a.top, c.top), bot = Math.min(a.bottom, c.bottom);
-  Object.entries({ sl: a.left - c.left, sw: a.width, st: top - c.top + cv.scrollTop, sh: bot - top }).forEach(([k, v]) => cv.style.setProperty('--' + k, v + 'px'));
+  // One sweep from the top of the first page to the bottom of the last, with the view following the line.
+  const all = $$('#sheets .page'), a = all[0].getBoundingClientRect(), b = all[all.length - 1].getBoundingClientRect(), c = cv.getBoundingClientRect();
+  const top = a.top - c.top + cv.scrollTop, H = b.bottom - a.top, D = Math.min(6000, Math.max(2800, H / a.height * 2000)), line = $('.scanline'), t0 = performance.now();
+  Object.entries({ sl: a.left - c.left + cv.scrollLeft, sw: a.width, st: top }).forEach(([k, v]) => cv.style.setProperty('--' + k, v + 'px'));
   cv.classList.add('scanning'); $('#scanFab').disabled = true;
-  setTimeout(() => { cv.classList.remove('scanning'); $('#scanFab').disabled = false; showCheck(); }, 2800);
+  const step = now => {
+    const p = Math.min(1, (now - t0) / D), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2, y = e * H;
+    line.style.transform = `translateY(${y}px)`; cv.scrollTop = top + y - cv.clientHeight / 2;
+    if (p < 1) return requestAnimationFrame(step);
+    cv.classList.remove('scanning'); line.style.transform = ''; $('#scanFab').disabled = false; cv.scrollTop = 0; showCheck();
+  };
+  requestAnimationFrame(step);
 }
 // The report sits exactly over the visible A4 page (desktop), so it reads like a scan result.
 function placeCheck() {
@@ -1361,7 +1380,7 @@ const ACT = {
   translate: () => translateDoc(),
   pdf: () => modal(t('dlT'), `<div class="dlopts"><button class="dlo" data-act="print">${ic('file')}<b>PDF</b><small>${t('dlPdf')}</small></button><button class="dlo" data-act="docx">${ic('edit')}<b>Word</b><small>${t('dlWord')}</small></button></div>`),
   pdfOld: () => { const tt = document.title; document.title = (doc.name || doc.p.name || 'CV').replace(/[\\/:*?"<>|]/g, ''); $$('#sheets [data-f]').forEach(e => e.blur()); window.print(); document.title = tt; },
-  goto: el => { closeModal(); if (innerWidth <= 760) { ui.view = 'content'; } else if (ui.left === false) ui.left = true; applyUI(); layout(); openSec(el.dataset.s); },
+  goto: el => { closeModal(); if (innerWidth <= 760) ui.view = 'preview'; else { if (ui.left === false) ui.left = true; openSec(el.dataset.s, false); } applyUI(); layout(); setTimeout(() => glow(el.dataset.s, el.dataset.q), 60); },
   mclose: closeModal,
   lopen: el => { closeModal(); openDoc(el.dataset.id); },
   ldup: el => { const c = JSON.parse(JSON.stringify(store.docs[el.dataset.id])); c.id = uid(); c.name = (c.name || t('untitled')) + t('copySuffix'); c.updated = Date.now(); store.docs[c.id] = c; persist(); showLib(); },

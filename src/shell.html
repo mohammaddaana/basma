@@ -136,8 +136,10 @@ input,textarea,select{min-width:0}
 .canvas{position:relative}
 .scanline{display:none;position:absolute;left:var(--sl,0);width:var(--sw,100%);top:var(--st,0);height:60px;margin-top:-30px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 28%,transparent) 50%,transparent);pointer-events:none;z-index:5}
 .scanline::after{content:"";position:absolute;inset-inline:0;top:29px;height:2px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
-.canvas.scanning .scanline{display:block;animation:scan 2.8s ease-in-out}
-@keyframes scan{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(var(--sh,100cqh))}}
+.canvas.scanning .scanline{display:block}
+.page .glow{border-radius:4px;animation:glow 2.6s ease-out}
+@keyframes glow{0%,55%{background:#f59e0b2e;box-shadow:0 0 0 3px #f59e0bb3,0 0 22px #f59e0b99}100%{background:transparent;box-shadow:0 0 0 3px transparent}}
+@media screen{[data-theme=dark] .page{box-shadow:0 0 0 1px #ffffff1a,0 10px 34px #000c,0 0 48px color-mix(in srgb,var(--acc) 14%,transparent)}}
 .canvas{container-type:size}
 .fab{position:absolute;bottom:18px;inset-inline-end:18px;z-index:6;display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;padding-inline:6px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#000));color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 28px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .15s,box-shadow .15s}
 .fab .fi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff2e}

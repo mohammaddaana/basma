@@ -17,7 +17,7 @@ const Parse = (() => {
   const OCC = '(?:طالبه|طالب|مهندس|مهندسه|مطور|مطوره|محاسب|محاسبه|مصمم|مصممه|مدير|مديره|معلم|معلمه|مدرس|مدرسه|طبيب|طبيبه|ممرض|ممرضه|صيدلاني|صيدلانيه|محامي|محاميه|مبرمج|مبرمجه|محلل|محلله|باحث|باحثه|فني|فنيه|مسوق|مسوقه|موظف|موظفه|اخصائي|اخصائيه|استشاري|مستشار|مستشاره|كاتب|كاتبه|مترجم|مترجمه|مساعد|مساعده|منسق|منسقه|مشرف|مشرفه|خريج|خريجه|خبير|خبيره|متدرب|متدربه|رئيس|قائد|مدقق|مدققه|سائق|سائقه|كهربائي|كهربائيه|ميكانيكي|شيف|طباخ|بائع|بائعه|مندوب|مندوبه|سكرتير|سكرتيره|كاشير|student|engineer|developer|designer|manager|teacher|accountant|analyst|doctor|nurse|consultant|specialist|intern|graduate|programmer|researcher|senior|junior|lead|recruiter|driver|electrician|architect|pharmacist|officer|representative|executive|technician|administrator|supervisor|coordinator|director|writer|translator|cashier|chef|internship|data|software|web|marketing|sales|product|project)';
   const TRIG = {
     summary: '(?:نبذه(?: عني)?|ملخص|عن نفسي|الهدف الوظيفي|summary|about me|profile|objective)\\s*:',
-    hobbies: '(?:من )?(?:هواياتي|هوايتي|اهتماماتي|هواياتي هي|بحب|احب|hobbies|hobby|interests|i enjoy|i like|i love)',
+    hobbies: '(?:من )?(?:هواياتي|هوايتي|اهتماماتي|هواياتي هي|بحب|احب|my hobbies|my interests|hobbies|hobby|interests|i enjoy|i like|i love)',
     langs: '(?:اللغات|لغاتي|لغات|اتحدث|اتكلم|بحكي|بتكلم|languages?|i speak|fluent in)',
     courses: '(?:(?:حاصل|حاصله|حصلت|اخذت|عندي|لدي)\\s+(?:على\\s+)?(?:دورات|دوره|كورسات|كورس)|دورات|الدورات|دوره|كورسات|الكورسات|كورس|اخذت دورات|اخذت دوره|اخذت كورسات|اخذت كورس|courses?|trainings?|i took courses? (?:in|on))',
     certs: '(?:(?:انا )?(?:حاصل|حاصله|حصلت|حصل|عندي|لدي|معي|ماخذ)\\s+(?:على\\s+)?(?:شهادات|شهاده)(?:\\s+في)?|الشهادات|شهادات|شهاده|certifications?|certificates?|certified in|i (?:hold|have|earned|got) (?:an? |the )?(?:certifications?|certificates?)(?: in)?)',
@@ -27,14 +27,14 @@ const Parse = (() => {
   const TAIL = '\\s*(?:(?:هي|هم|اللي (?:انا )?(?:بعرفها|بحكيها|بتقنها|بعرفهم|اخذتها|عندي)|التي (?:اعرفها|اتقنها|اتحدثها|حصلت عليها)|في|in|are|is|include|including)' + E + ')?\\s*[:\\-]?\\s*';
   const trig = {}; for (const k in TRIG) trig[k] = R('^' + TRIG[k] + E + TAIL);
   const FILLER = R(`${B}(?:والله|قبل الزواج|بعد الزواج|مثلا|مثلًا|يعني|شو اسمه|شو اسمها|اشي هيك|شي هيك|وهيك|هيك اشي|زي هيك|تقريبا|بصراحه|طبعا|كمان|برضو|ايضا|بعدين|ثم|احكي|اللي هي|قبلها|بعدها|قبل هيك|بعد هيك|قبل ذلك|بعد ذلك|before that|after that|then|previously|and then)${E}`, 'giu');
-  const SPLIT_BEFORE = R(`(?<!(?:على|في|on|in|where|that|which|and))\\s+(?=(?:و)?(?:and (?:later )?at|هواياتي|اهتماماتي|اللغات|لغاتي|دورات|الدورات|كورسات|حاصل على|حاصله على|حصلت على|حصل على|مهاراتي|اشتغلت|عملت|بشتغل|كنت|درست|تخرجت|خلصت|ساكن|ساكنه|سكان|مقيم|مقيمه|عمري|اسمي|رقمي|بعرف|بحكي|بحب|اخذت|معي شهاده|my hobbies|languages|courses|i worked|i studied|i graduated|i know|i am|i live|i speak|skills)${E})`, 'giu');
+  const SPLIT_BEFORE = R(`(?<!(?:على|في|on|in|where|that|which|and))\\s+(?=(?:و)?(?:and (?:i )?live in|and (?:later )?at|هواياتي|اهتماماتي|اللغات|لغاتي|دورات|الدورات|كورسات|حاصل على|حاصله على|حصلت على|حصل على|مهاراتي|اشتغلت|عملت|بشتغل|كنت|درست|تخرجت|خلصت|ساكن|ساكنه|سكان|مقيم|مقيمه|عمري|اسمي|رقمي|بعرف|بحكي|بحب|اخذت|معي شهاده|my hobbies|languages|courses|i worked|i studied|i graduated|i know|i am|i live|i speak|skills)${E})`, 'giu');
   const EXP = R(`(?:^|\\s)(?:اشتغلت|اشتغل|بشتغل|اداوم|بداوم|داومت|عملت|اعمل|بعمل|موظف|موظفه|i (?:have )?worked|i work|i was|i am working|i'm working|worked|i have been|i've been|currently)${E}`);
   const EDU = R(`${B}(?:طالبه|طالب|ادرس|بدرس|درست|تخرجت|خلصت|انهيت|خريج|خريجه|بكالوريوس|ماجستير|دكتوراه|دبلوم|جامعه|الجامعه|كليه|معهد|توجيهي|ثانويه|university|college|bachelor|master|phd|diploma|student|studied|studying|graduated|b\\.?sc|m\\.?sc|bsn|b\\.?a|m\\.?a|mba|degree)${E}`);
   const ACH = R(`^(?:حيث |where |and )?(?:i )?(?:طورت|قللت|زدت|بنيت|اسست|قدت|اقود|بقود|اشرفت|اشرف|حققت|صممت|نفذت|ادرت|بدير|ادير|ساهمت|رفعت|خفضت|حسنت|انشات|اطلقت|دربت|اطور|بطور|مسؤول|مسؤوله|led|lead|built|build|developed|develop|reduced|increased|designed|managed|manage|created|improved|implemented|launched|delivered|maintained|trained|achieved|responsible|worked on|collaborated|won|فزت|ربحت|حصلت على المركز)${E}`);
   const INST = '(?:ال)?(?:شركه|مصنع|بنك|مستشفى|مدرسه|صيدليه|مركز|مؤسسه|وزاره|جامعه|كليه|معهد|مكتب|محل|مطعم|فندق|منظمه|جمعيه|ورشه|عياده|مختبر)';
   const INTRO = R(`^(?:انا اسمي|انا|اسمي|i am|i'm|im|my name is|this is)${E}\\s*`);
   const AGE = R(`(?:عمري|العمر|age|aged)\\s*:?\\s*(\\d{2})(?:\\s*(?:سنه|عام|عاما|years?(?: old)?))?|(\\d{2})\\s*(?:years old|سنه من العمر)`);
-  const LOC = R(`(?:سكان\\s+|(?:ساكن|ساكنه|اسكن|بسكن|مقيم|مقيمه|اعيش|عايش|عايشه)\\s*(?:في\\s+|ب(?=\\S))|based in\\s+|living in\\s+|located in\\s+|i live in\\s+|lives in\\s+)([^،,.\\d]+)`);
+  const LOC = R(`(?:سكان\\s+|(?:ساكن|ساكنه|اسكن|بسكن|مقيم|مقيمه|اعيش|عايش|عايشه)\\s*(?:في\\s+|ب(?=\\S))|based in\\s+|living in\\s+|located in\\s+|i live in\\s+|lives in\\s+|live in\\s+)([^،,.\\d]+)`);
   const COUNTRY = R(`^(?:الاردن|فلسطين|السعوديه|مصر|سوريا|لبنان|العراق|الامارات|قطر|الكويت|البحرين|سلطنه عمان|المغرب|الجزائر|تونس|ليبيا|اليمن|jordan|palestine|saudi arabia|ksa|egypt|syria|lebanon|iraq|uae|qatar|kuwait|bahrain|oman|morocco)$`);
   const FEMALE = R(`${B}(?:طالبه|حاصله|مهندسه|مطوره|خريجه|مصممه|محاسبه|معلمه|مبرمجه|محلله|باحثه|ساكنه|مقيمه|موظفه)${E}`);
   const HEAD = [
@@ -243,6 +243,7 @@ const Parse = (() => {
       const g = m[1] + (m[2] ? '/' + m[2] : ''), e = d.edu[d.edu.length - 1]; e && !e.grade ? e.grade = g : d.edu.push({ degree: '', org: '', start: '', end: '', grade: g }); return;
     }
     if ((m = R(`^(?:تخصص|تخصصي|major(?:ed)?(?: in)?|majoring in)\\s*:?\\s*(.+)$`).exec(c2))) { const e = d.edu[d.edu.length - 1]; e && !e.degree ? e.degree = cap(clean(m[1])) : d.edu.push({ degree: cap(clean(m[1])), org: '', start: '', end: '', grade: '' }); ctx.mode = 'edu'; return; }
+    if ((m = /^(?:i\s+)?(?:have|hold|earned|got)\s+(?:an?\s+|the\s+)?(.+?)\s+(?:certificate|certification)s?$/i.exec(c2))) { d.certs.push(certName(m[1])); ctx.mode = 'certs'; return; }
     { const cc = c2.replace(R(`^(?:انا\\s+)?(?:عندي|معي|لدي|حاصل على|حاصله على|i have|i hold)\\s+`), '');
       if (cc.split(/\s+و\s*(?=[A-Za-z])/).every(x => CERTW.test(clean(x))) || (m = /^(.+?)\s+certified$/i.exec(cc))) { m ? d.certs.push(certName(m[1])) : addItems(d, 'certs', cc); ctx.mode = 'certs'; return; } }
     if ((m = R(`^(?:i\\s+)?(?:did|took|attended|completed|finished|joined)\\s+(?:an?\\s+)?(.*(?:bootcamp|course|training|workshop).*)$`).exec(c2))) { d.courses.push(cap(clean(m[1]))); ctx.mode = 'courses'; return; }

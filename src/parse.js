@@ -331,7 +331,7 @@ const Parse = (() => {
       if (a) s.push(a + '.');
       if (!a && e && (e.degree || e.org)) s.push(R('^(?:توجيهي|ثانويه)').test(e.degree) ? `أنهيت ${e.degree}${e.end && e.end !== 'حتى الآن' ? ' عام ' + e.end : ''}.` : e.end === 'حتى الآن' ? `أدرس ${e.degree}${e.org ? ' في ' + e.org : ''}.` : `درست ${(e.degree || '').replace(R('^(?:بكالوريوس|بكالوريس)\\s+'), '')}${e.org ? (e.degree ? ' في ' : '') + e.org : ''}${e.end ? ' وتخرجت عام ' + e.end : ''}.`.replace(/\s+/g, ' '));
       if (x && x.org && !(a && a.includes(x.org))) s.push(`لدي خبرة عملية${x.role ? (R('^قسم').test(x.role) ? ' في ' : ' بوظيفة ') + x.role : ''} لدى ${join(d.exp.slice(0, 2).map(y => y.org).filter(Boolean))}.`);
-      const sk = (d.skills.length ? d.skills : d.courses).slice(0, 5); if (sk.length) s.push('أتقن ' + join(sk) + '.');
+      const sk = (d.skills.length ? d.skills : d.courses).slice(0, 5); if (sk.length) s.push('من مهاراتي: ' + join(sk) + '.');
       if (d.hobbies.length) s.push((female ? 'شغوفة ' : 'شغوف ') + join(d.hobbies.slice(0, 2).map(h => (isAr(h[0]) ? 'ب' : 'بـ') + h)) + '.');
     } else {
       let a = d.p.title || '';

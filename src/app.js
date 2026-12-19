@@ -513,7 +513,7 @@ function showLib() {
 function download(name, blob) { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 
 /* ---------- translation (browser-local only) ---------- */
-const TERMS = [['حتى الآن', 'Present'], ['اللغة الأم', 'Native'], ['ممتاز', 'Fluent'], ['جيد جدًا', 'Very good'], ['جيد', 'Good'], ['متوسط', 'Intermediate'], ['مبتدئ', 'Basic'], ['العربية', 'Arabic'], ['الإنجليزية', 'English'], ['الفرنسية', 'French'], ['الألمانية', 'German'], ['التركية', 'Turkish'], ['الإسبانية', 'Spanish'],
+const TERMS = [['عمان', "Amman"], ['عمّان', "Amman"], ['الزرقاء', "Zarqa"], ['اربد', "Irbid"], ['إربد', "Irbid"], ['السلط', "Salt"], ['العقبة', "Aqaba"], ['مادبا', "Madaba"], ['جرش', "Jerash"], ['عجلون', "Ajloun"], ['الكرك', "Karak"], ['معان', "Ma'an"], ['الطفيلة', "Tafilah"], ['المفرق', "Mafraq"], ['الرصيفة', "Russeifa"], ['الرمثا', "Ramtha"], ['الزرقاء الجديدة', "New Zarqa"], ['الأردن', "Jordan"], ['الاردن', "Jordan"], ['إدارة سوشال ميديا', "Social Media Specialist"], ['سوشال ميديا', "Social Media"], ['سوشيال ميديا', "Social Media"], ['تصوير', "Photography"], ['تصميم جرافيك', "Graphic Design"], ['محاسبة', "Accounting"], ['حتى الآن', 'Present'], ['اللغة الأم', 'Native'], ['ممتاز', 'Fluent'], ['جيد جدًا', 'Very good'], ['جيد', 'Good'], ['متوسط', 'Intermediate'], ['مبتدئ', 'Basic'], ['العربية', 'Arabic'], ['الإنجليزية', 'English'], ['الفرنسية', 'French'], ['الألمانية', 'German'], ['التركية', 'Turkish'], ['الإسبانية', 'Spanish'],
   ['يناير', 'January'], ['فبراير', 'February'], ['مارس', 'March'], ['أبريل', 'April'], ['مايو', 'May'], ['يونيو', 'June'], ['يوليو', 'July'], ['أغسطس', 'August'], ['سبتمبر', 'September'], ['أكتوبر', 'October'], ['نوفمبر', 'November'], ['ديسمبر', 'December']];
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r('timeout'), ms))]);
 // Fallback for browsers without the built-in Translator: Google, then MyMemory (asked first).
@@ -549,6 +549,8 @@ function translit(name) {
   };
   return name.trim().split(/\s+/).map(w => AR_RE.test(w) ? word(w) : w).join(' ');
 }
+// «عمان» (Amman) is often translated as Oman; keep Oman only when the source says «سلطنة عمان».
+const fixPlaces = (src, out) => /عم[اّ]?ان/.test(src) && !/سلطن[ةه]\s+عمان/.test(src) ? out.replace(/\bOman\b/g, 'Amman').replace(/عُمان/g, 'عمّان') : out;
 async function translateDoc() {
   const from = doc.lang, to = from === 'ar' ? 'en' : 'ar';
   const copy = JSON.parse(JSON.stringify(doc)); Object.assign(copy, { id: uid(), lang: to, titles: {}, imported: false, name: (doc.name || doc.p.name || t('untitled')).replace(/\s*\((?:English|عربي)\)/g, '').trim() + (to === 'en' ? ' (English)' : ' (عربي)') });
@@ -574,7 +576,7 @@ async function translateDoc() {
       closeModal();
       if (await ask(t('onT'), t('onQ'), [['cancel', t(st === 'unavailable' ? 'cancel' : 'onLocal')], ['ok', t('onYes')]]) === 'ok') {
         modal(t('trTitle'), `<p id="trMsg" style="margin:0">${t('onWork')}</p><div class="prog"><i></i></div>`, `<button class="btn" data-act="mclose">${t('cancel')}</button>`).querySelector('[data-act=mclose]').addEventListener('click', () => cancelled = true);
-        let i = 0, ok = true; const run = async () => { while (ok && i < todo.length) { if (cancelled) return; const p = todo[i++]; try { setP(copy, p, await withTimeout(onlineTr(getP(copy, p), from, to), 15000)); } catch { ok = false; } } };
+        let i = 0, ok = true; const run = async () => { while (ok && i < todo.length) { if (cancelled) return; const p = todo[i++]; try { { const src = getP(copy, p); setP(copy, p, fixPlaces(src, await withTimeout(onlineTr(src, from, to), 15000))); } } catch { ok = false; } } };
         await Promise.all([run(), run(), run(), run()]);
         if (cancelled) throw 'cancel';
         if (ok) throw 'done';
@@ -587,7 +589,7 @@ async function translateDoc() {
     if (st !== 'available') $('#trMsg').textContent = t('trDl');
     const tr = await withTimeout(Translator.create({ sourceLanguage: from, targetLanguage: to }), 45000);
     $('#trMsg').textContent = t('trWork');
-    for (const p of todo) { if (cancelled) throw 'cancel'; setP(copy, p, await withTimeout(tr.translate(getP(copy, p)), 15000)); }
+    for (const p of todo) { if (cancelled) throw 'cancel'; { const src = getP(copy, p); setP(copy, p, fixPlaces(src, await withTimeout(tr.translate(src), 15000))); } }
   } catch (e) {
     if (e === 'cancel') return;
     if (e === 'online') { closeModal(); toast(t('onFail'), 7000); return; }

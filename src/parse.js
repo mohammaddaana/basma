@@ -27,11 +27,11 @@ const Parse = (() => {
   const TAIL = '\\s*(?:(?:هي|هم|اللي (?:انا )?(?:بعرفها|بحكيها|بتقنها|بعرفهم|اخذتها|عندي)|التي (?:اعرفها|اتقنها|اتحدثها|حصلت عليها)|في|in|are|is|include|including)' + E + ')?\\s*[:\\-]?\\s*';
   const trig = {}; for (const k in TRIG) trig[k] = R('^' + TRIG[k] + E + TAIL);
   const FILLER = R(`${B}(?:والله|قبل الزواج|بعد الزواج|مثلا|مثلًا|يعني|شو اسمه|شو اسمها|اشي هيك|شي هيك|وهيك|هيك اشي|زي هيك|تقريبا|بصراحه|طبعا|كمان|برضو|ايضا|بعدين|ثم|احكي|اللي هي|قبلها|بعدها|قبل هيك|بعد هيك|قبل ذلك|بعد ذلك|before that|after that|then|previously|and then)${E}`, 'giu');
-  const SPLIT_BEFORE = R(`(?<!(?:على|في|on|in|where|that|which|and))\\s+(?=(?:و)?(?:and (?:i )?live in|and (?:later )?at|هواياتي|اهتماماتي|اللغات|لغاتي|دورات|الدورات|كورسات|حاصل على|حاصله على|حصلت على|حصل على|مهاراتي|اشتغلت|عملت|بشتغل|كنت|درست|تخرجت|خلصت|ساكن|ساكنه|سكان|مقيم|مقيمه|عمري|اسمي|رقمي|بعرف|بحكي|بحب|اخذت|معي شهاده|my hobbies|languages|courses|i worked|i studied|i graduated|i know|i am|i live|i speak|skills)${E})`, 'giu');
+  const SPLIT_BEFORE = R(`(?<!(?:على|في|on|in|where|that|which|and|took|my))\\s+(?=(?:و)?(?:and (?:i )?live in|and (?:later )?at|هواياتي|اهتماماتي|اللغات|لغاتي|دورات|الدورات|كورسات|حاصل على|حاصله على|حصلت على|حصل على|مهاراتي|اشتغلت|عملت|بشتغل|كنت|درست|تخرجت|خلصت|ساكن|ساكنه|سكان|مقيم|مقيمه|عمري|اسمي|رقمي|بعرف|بحكي|بحب|اخذت|معي شهاده|my hobbies|languages|courses|i worked|i studied|i graduated|i know|i am|i live|i speak|skills)${E})`, 'giu');
   const EXP = R(`(?:^|\\s)(?:اشتغلت|اشتغل|بشتغل|اداوم|بداوم|داومت|عملت|اعمل|بعمل|موظف|موظفه|i (?:have )?worked|i work|i was|i am working|i'm working|worked|i have been|i've been|currently)${E}`);
   const EDU = R(`${B}(?:طالبه|طالب|ادرس|بدرس|درست|تخرجت|خلصت|انهيت|خريج|خريجه|بكالوريوس|ماجستير|دكتوراه|دبلوم|جامعه|الجامعه|كليه|معهد|توجيهي|ثانويه|university|college|bachelor|master|phd|diploma|student|studied|studying|graduated|b\\.?sc|m\\.?sc|bsn|b\\.?a|m\\.?a|mba|degree)${E}`);
   const ACH = R(`^(?:حيث |where |and )?(?:i )?(?:طورت|قللت|زدت|بنيت|اسست|قدت|اقود|بقود|اشرفت|اشرف|حققت|صممت|نفذت|ادرت|بدير|ادير|ساهمت|رفعت|خفضت|حسنت|انشات|اطلقت|دربت|اطور|بطور|مسؤول|مسؤوله|led|lead|built|build|developed|develop|reduced|increased|designed|managed|manage|created|improved|implemented|launched|delivered|maintained|trained|achieved|responsible|worked on|collaborated|won|فزت|ربحت|حصلت على المركز)${E}`);
-  const INST = '(?:ال)?(?:شركه|مصنع|بنك|مستشفى|مدرسه|صيدليه|مركز|مؤسسه|وزاره|جامعه|كليه|معهد|مكتب|محل|مطعم|فندق|منظمه|جمعيه|ورشه|عياده|مختبر)';
+  const INST = '(?:ال)?(?:وكاله|استوديو|دار|جريده|صحيفه|قناه|اذاعه|متجر|مخبز|صالون|شركه|مصنع|بنك|مستشفى|مدرسه|صيدليه|مركز|مؤسسه|وزاره|جامعه|كليه|معهد|مكتب|محل|مطعم|فندق|منظمه|جمعيه|ورشه|عياده|مختبر)';
   const INTRO = R(`^(?:انا اسمي|انا|اسمي|i am|i'm|im|my name is|this is)${E}\\s*`);
   const AGE = R(`(?:عمري|العمر|age|aged)\\s*:?\\s*(\\d{2})(?:\\s*(?:سنه|عام|عاما|years?(?: old)?))?|(\\d{2})\\s*(?:years old|سنه من العمر)`);
   const LOC = R(`(?:سكان\\s+|(?:ساكن|ساكنه|اسكن|بسكن|مقيم|مقيمه|اعيش|عايش|عايشه)\\s*(?:في\\s+|ب(?=\\S))|based in\\s+|living in\\s+|located in\\s+|i live in\\s+|lives in\\s+|live in\\s+)([^،,.\\d]+)`);
@@ -152,6 +152,7 @@ const Parse = (() => {
     }
     if (m) {
       role = clean(clean(m[1] || '').replace(DUR_END, '')); org = clean(m[2] || '');
+      if (R(`^(?:هلا|هلق|حاليا|الان)\\s+`).test(role)) { role = clean(role.replace(/^\S+\s+/, '')); end ||= present; }
       if (DUR_END.test(' ' + role)) role = '';
       if (R('^(?:في|at|for|لدى)\\s').test(role)) { org = role.replace(/^\S+\s+/, '') + ' ' + org; role = ''; }
       const sp = R(`\\s+(?:(?:كـ?|بوظيفه\\s+|بمنصب\\s+|بصفه\\s+)(?=${OCC})|as\\s+(?:an?\\s+)?)`).exec(org);
@@ -193,10 +194,10 @@ const Parse = (() => {
     let title = clean(m ? c.slice(0, m.index) : c), rest = m ? c.slice(m.index) : '';
     d.p.title = isAr(title) ? title : title.replace(/(^|\s)\w/g, x => x.toUpperCase());
     if (!rest) { if (R('^(?:طالبه|طالب|student)$').test(title)) ctx.edu = true; return; }
-    if (EDU.test(rest) || EDU.test(title) && R('^(?:طالبه|طالب|student)').test(title)) {
-      if (R('^(?:طالبه|طالب|student)').test(title)) {
+    if (EDU.test(rest) || EDU.test(title) && R('^(?:طالبه|طالب|student)|\\sstudent$').test(title)) {
+      if (R('^(?:طالبه|طالب|student)|\\sstudent$').test(title)) {
         const org = (ORG_AR.exec(rest) || ORG_EN.exec(rest) || [])[1];
-        d.edu.push({ degree: clean(title.replace(R(`^(?:طالبه|طالب|student)(?:\\s+(?:of|in))?`), '')), org: clean(org || ''), start: '', end: present, grade: '' });
+        d.edu.push({ degree: cap(clean(title.replace(R(`^(?:طالبه|طالب|student)(?:\\s+(?:of|in))?|\\s+student$`), ''))), org: clean(org || ''), start: '', end: present, grade: '' });
         return;
       }
       parseEdu(rest, d, present); return;
@@ -220,7 +221,7 @@ const Parse = (() => {
   }
   function handle(c, d, present, ctx) {
     c = clean(c.replace(FILLER, ' '));
-    if (!c) return;
+    if (!c || /^(?:and|و|then|also)$/i.test(c)) return;
     let m;
     let c2 = c.replace(/^و\s*/, '').replace(/^(?:and|also)\s+/i, '');
     for (const k of ['summary', 'hobbies', 'langs', 'courses', 'certs', 'skills', 'projects']) {
@@ -245,7 +246,8 @@ const Parse = (() => {
     if ((m = R(`^(?:تخصص|تخصصي|major(?:ed)?(?: in)?|majoring in)\\s*:?\\s*(.+)$`).exec(c2))) { const e = d.edu[d.edu.length - 1]; e && !e.degree ? e.degree = cap(clean(m[1])) : d.edu.push({ degree: cap(clean(m[1])), org: '', start: '', end: '', grade: '' }); ctx.mode = 'edu'; return; }
     if ((m = /^(?:i\s+)?(?:have|hold|earned|got)\s+(?:an?\s+|the\s+)?(.+?)\s+(?:certificate|certification)s?$/i.exec(c2))) { d.certs.push(certName(m[1])); ctx.mode = 'certs'; return; }
     { const cc = c2.replace(R(`^(?:انا\\s+)?(?:عندي|معي|لدي|حاصل على|حاصله على|i have|i hold)\\s+`), '');
-      if (cc.split(/\s+و\s*(?=[A-Za-z])/).every(x => CERTW.test(clean(x))) || (m = /^(.+?)\s+certified$/i.exec(cc))) { m ? d.certs.push(certName(m[1])) : addItems(d, 'certs', cc); ctx.mode = 'certs'; return; } }
+      if ((m = /^(.+?)\s+certified$/i.exec(cc))) { d.certs.push(certName(m[1])); ctx.mode = 'certs'; return; }
+      if (cc.split(/\s+و\s*(?=[A-Za-z])/).every(x => CERTW.test(clean(x)))) { addItems(d, 'certs', cc); ctx.mode = 'certs'; return; } }
     if ((m = R(`^(?:i\\s+)?(?:did|took|attended|completed|finished|joined)\\s+(?:an?\\s+)?(.*(?:bootcamp|course|training|workshop).*)$`).exec(c2))) { d.courses.push(cap(clean(m[1]))); ctx.mode = 'courses'; return; }
     if ((m = R(`^(?:عملت|سويت|بنيت|طورت|built|made|developed)\\s+(.+?)\\s+(?:كمشروع|مشروع)(?:\\s+تخرج)?$|^(.+?)\\s*\\(?(?:graduation project|مشروع تخرج)\\)?$`).exec(c2))) { d.projects.push({ name: cap(clean(m[1] || m[2])), desc: '' }); return; }
     if ((m = R(`^(?:internship|intern|training|تدريب|تدريب عملي)\\s+(?:at|in|with|في|لدى|عند|مع|ب)\\s*(.+)$`).exec(c2))) { const r = range(m[1], present); d.exp.push({ role: d.lang === 'ar' ? 'متدرب' : 'Intern', org: clean(r.rest.replace(R(`\\s*(?:summer|صيف)$`), '')), start: r.start, end: r.end, loc: '', bullets: [] }); ctx.mode = 'exp'; return; }
@@ -255,7 +257,7 @@ const Parse = (() => {
     if (!d.p.age && (m = R(`^(?:i am |i'm |im |انا )?(\\d{2})(?:\\s*(?:سنه|عام|years? old|yo|y/o))?$`).exec(c2)) && +m[1] >= 15 && +m[1] <= 70) { d.p.age = m[1]; return; }
     if ((m = R(`^(?:انا\\s+|i'?m\\s+|i am\\s+)?(?:من|from)\\s+([^\\d،,]+)$`).exec(c2)) && m[1].split(/\s+/).length <= 3 && !EDU.test(m[1]) && !R(INST).test(m[1])) { d.p.location ||= clean(m[1]); ctx.loc = true; return; }
     if ((m = R(`^(?:انا\\s+)?(?:خريج|خريجه|graduated|graduate)${E}\\s*(?:من|from|of|in|سنه|عام)?\\s*(.*)$`).exec(c2))) { parseEdu(c2, d, present, false); ctx.mode = 'edu'; return; }
-    if ((m = LOC.exec(c))) { d.p.location = clean(m[1]); ctx.loc = true; c = clean(c.replace(m[0], ' ')); if (!c) return; }
+    if ((m = LOC.exec(c))) { d.p.location = clean(m[1]); ctx.loc = true; c = clean(c.replace(m[0], ' ')); if (!c || /^(?:and|و|then|also)$/i.test(c)) return; }
     if (INTRO.test(c) && !EXP.test(c.split(/\s+/).slice(0, 3).join(' '))) { ctx.mode = null; return intro(c, d, present, ctx); }
     const c3 = c.replace(/^و\s*/, '');
     if (EXP.test(c3) && parseExp(c3, d, present)) { ctx.mode = 'exp'; return; }

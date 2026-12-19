@@ -70,6 +70,9 @@ const Parse = (() => {
   const OBJ = R(`^(?:انا\\s+)?(?:بدي|ابحث عن|بدور على|بدوّر|i want|i'?m looking|looking for|seeking)${E}`);
   const LVLW = LEVELS.map(l => l[0]).join('|');
   const onlyLangs = s => R(`${B}\\d+\\s*(?:لغات|languages)${E}`).test(s) || (LANG_RE.lastIndex = 0, LANG_RE.test(s)) && !clean(s.replace(LANG_RE, ' ').replace(R(`${B}(?:${LVLW}|منيح|كويس|و|and|بطلاقه|\\d+\\s*(?:لغات|languages))${E}`, 'giu'), ' ').replace(/[\s،,]+/g, ' '));
+  const CITY = '(?:عمان|اربد|الزرقاء|السلط|العقبه|مادبا|جرش|عجلون|الكرك|معان|الطفيله|المفرق|الرصيفه|الرمثا|دبي|الرياض|جده|الدوحه|الكويت|ابوظبي)';
+  const ROLE_FROM_SKILL = [['سوشال ميديا|سوشيال ميديا|social media|تسويق رقمي|digital marketing', 'إدارة سوشال ميديا', 'Social Media'], ['تصوير|photography', 'تصوير', 'Photography'], ['تصميم|photoshop|illustrator|figma|canva', 'تصميم جرافيك', 'Graphic Design'], ['محاسبه|quickbooks|بيسان', 'محاسبة', 'Accounting']];
+  const DEGFIX = { 'اعلام': 'إعلام', 'الاعلام': 'الإعلام', 'اداره اعمال': 'إدارة أعمال', 'اداره': 'إدارة', 'انجليزي': 'لغة إنجليزية', 'احصاء': 'إحصاء', 'اقتصاد': 'اقتصاد' };
   const PLACEHOLDER = R('^(?:هيك|فلان|فلانه|كذا|وهكذا|الخ|اشي|etc|\\.\\.\\.|…)$');
 
   function range(s, present) {
@@ -159,7 +162,8 @@ const Parse = (() => {
     } else return false;
     if (!end && R(`(?:حاليا|currently|have been|'ve been|بشتغل|اعمل|بعمل|${NOW})`).test(c)) end = present;
     const orgs = /^[A-Za-z][\w&.' -]*$/.test(org.replace(/\s+(?:و|and)\s*(?=[A-Za-z])/g, ' ')) ? org.split(/\s+(?:و|and)\s*(?=[A-Za-z])/) : [org];
-    orgs.forEach(o => d.exp.push({ role: cap(role), org: clean(o), start, end, loc: '', bullets: [] }));
+    let loc = ''; const cm = R(`\\s+(?:ب|في\\s+)(${CITY})$`).exec(org); if (cm && orgs.length === 1) { loc = cm[1]; orgs[0] = clean(org.slice(0, cm.index)); }
+    orgs.forEach(o => d.exp.push({ role: cap(role), org: clean(o), start, end, loc, bullets: [] }));
     return true;
   }
   function bullet(s) {
@@ -325,7 +329,9 @@ const Parse = (() => {
       else if (a && x?.org) a += ' لدى ' + x.org;
       if (d.certs.length) a += (a ? '، ' : '') + (female ? 'حاصلة' : 'حاصل') + ' على ' + (d.certs.length > 1 ? 'شهادات ' : 'شهادة ') + join(d.certs.slice(0, 3).map(c => c.replace(/\s*\(.*\)$/, '')));
       if (a) s.push(a + '.');
-      const sk = (d.skills.length ? d.skills : d.courses).slice(0, 5); if (sk.length) s.push('لدي معرفة بـ' + join(sk) + '.');
+      if (!a && e && (e.degree || e.org)) s.push(R('^(?:توجيهي|ثانويه)').test(e.degree) ? `أنهيت ${e.degree}${e.end && e.end !== 'حتى الآن' ? ' عام ' + e.end : ''}.` : e.end === 'حتى الآن' ? `أدرس ${e.degree}${e.org ? ' في ' + e.org : ''}.` : `درست ${(e.degree || '').replace(R('^(?:بكالوريوس|بكالوريس)\\s+'), '')}${e.org ? (e.degree ? ' في ' : '') + e.org : ''}${e.end ? ' وتخرجت عام ' + e.end : ''}.`.replace(/\s+/g, ' '));
+      if (x && x.org && !(a && a.includes(x.org))) s.push(`لدي خبرة عملية${x.role ? (R('^قسم').test(x.role) ? ' في ' : ' بوظيفة ') + x.role : ''} لدى ${join(d.exp.slice(0, 2).map(y => y.org).filter(Boolean))}.`);
+      const sk = (d.skills.length ? d.skills : d.courses).slice(0, 5); if (sk.length) s.push('أتقن ' + join(sk) + '.');
       if (d.hobbies.length) s.push((female ? 'شغوفة ' : 'شغوف ') + join(d.hobbies.slice(0, 2).map(h => (isAr(h[0]) ? 'ب' : 'بـ') + h)) + '.');
     } else {
       let a = d.p.title || '';
@@ -374,10 +380,17 @@ const Parse = (() => {
     for (const k of ['skills', 'certs', 'courses', 'hobbies']) d[k] = uniq(d[k]);
     if (d.lang === 'ar' && d.langs.length && d.langs[0].name === 'العربية' && !d.langs[0].level) d.langs[0].level = 'اللغة الأم';
     if (d.lang === 'en' && d.langs.length && d.langs[0].name === 'Arabic' && !d.langs[0].level) d.langs[0].level = 'Native';
+    for (const e of d.edu) {
+      const n = norm(e.degree); if (DEGFIX[n]) e.degree = DEGFIX[n];
+      if (d.lang === 'ar' && e.org && R(`^${UNI}$`).test(e.org) && isAr(e.org)) e.org = 'جامعة ' + e.org;
+      const uni = R('(?:جامعه|university|جامع)').test(e.org) || R(`^${UNI}$`).test(e.org);
+      if (uni && e.degree && e.end !== present && !R(`${B}(?:بكالوريوس|بكالوريس|ماجستير|دكتوراه|دبلوم|توجيهي|bachelor|master|ph\\.?d|diploma|b\\.?sc|m\\.?sc|b\\.?a|m\\.?a|mba|bsn|ba|ma)(?!\\p{L})`).test(e.degree)) e.degree = d.lang === 'ar' ? 'بكالوريوس ' + e.degree : "Bachelor's in " + e.degree;
+    }
+    if (d.exp.length && !d.exp[0].role && !d.p.title) { const sk = norm(d.skills.join(' | ')), g = ROLE_FROM_SKILL.find(([re]) => R(`${B}(?:${re})${E}`).test(sk)); if (g) d.exp.filter(e => !e.role).forEach(e => e.role = d.lang === 'ar' ? g[1] : g[2]); }
     const female = FEMALE.test(norm(text).replace(/ة/g, 'ه'));
     if (!d.summary) d.summary = summaryFor(d, female);
     if (d.exp.length === 1 && !d.exp[0].role && d.p.title && !R('^(?:طالبه|طالب|student|خريج|خريجه|graduate)').test(d.p.title)) d.exp[0].role = d.p.title;
-    if (!d.p.title && d.exp[0]?.role && !structured) d.p.title = d.exp[0].role;
+    if (!d.p.title && d.exp[0]?.role && !structured && !R('^قسم').test(d.exp[0].role)) d.p.title = d.exp[0].role;
     d.name = d.p.name || '';
     return { doc: d, unused: ctx.unused };
   }

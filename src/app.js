@@ -700,7 +700,7 @@ function exportDocx() {
   const link = (v, u) => { const id = 'rId' + (rels.length + 10); rels.push(`<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${X(u)}" TargetMode="External"/>`); return `<w:hyperlink r:id="${id}">${run(v, { c: acc, sz: sz - 2 }).replace('<w:rPr>', '<w:rPr><w:u w:val="single"/>')}</w:hyperlink>`; };
   out.push(para(run(doc.p.name, { b: 1, sz: sz * 2 }), { center: 1, after: 20 }));
   if (has(doc.p.title)) out.push(para(run(doc.p.title, { b: 1, c: acc, sz: sz + 4 }), { center: 1, after: 40 }));
-  const ct = ['email', 'phone', 'location', 'link'].filter(k => has(doc.p[k])).map(k => href(k, doc.p[k]) ? link(doc.p[k], href(k, doc.p[k])) : run(doc.p[k], { c: '555555', sz: sz - 2 }));
+  const ct = ['email', 'phone', 'location', 'link'].filter(k => has(doc.p[k])).map(k => href(k, doc.p[k]) ? link('\u2066' + doc.p[k] + '\u2069', href(k, doc.p[k])) : run(doc.p[k], { c: '555555', sz: sz - 2 }));
   if (has(doc.p.age)) ct.push(run(L2.age(doc.p.age), { c: '555555', sz: sz - 2 }));
   if (ct.length) out.push(para(ct.join(run('   |   ', { c: '999999', sz: sz - 2 })), { center: 1, after: 120, border: 1 }));
   const head = s => out.push(para(run(secTitle(s), { b: 1, c: acc, sz: sz + 3 }), { before: 200, after: 80 }));

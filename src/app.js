@@ -136,9 +136,9 @@ function dates(path, x) {
 }
 const BLOCK = {
   summary: () => has(doc.summary) ? `<p>${ed('summary')}</p>` : '',
-  exp: (P = 'exp', A = doc.exp) => A.map((x, i) => `<div class="it"><div class="ir"><b>${ed(`${P}.${i}.role`, t('role'))}</b>${dates(`${P}.${i}`, x)}</div>${has(x.org) || has(x.loc) ? `<div class="sub">${ed(`${P}.${i}.org`)}${has(x.loc) ? ' · ' + ed(`${P}.${i}.loc`) : ''}</div>` : ''}${x.bullets.some(has) ? `<ul>${x.bullets.map((b, j) => has(b) ? ed(`${P}.${i}.bullets.${j}`, '', 'li') : '').join('')}</ul>` : ''}</div>`).join(''),
-  edu: () => doc.edu.map((x, i) => `<div class="it"><div class="ir"><b>${ed(`edu.${i}.degree`, t('degree'))}</b>${dates(`edu.${i}`, x)}</div>${has(x.org) || has(x.grade) ? `<div class="sub">${ed(`edu.${i}.org`)}${has(x.grade) ? ' · ' + ed(`edu.${i}.grade`) : ''}</div>` : ''}</div>`).join(''),
-  projects: () => doc.projects.map((x, i) => `<div class="it"><b>${ed(`projects.${i}.name`, t('pname'))}</b>${has(x.desc) ? `<div class="sub">${ed(`projects.${i}.desc`)}</div>` : ''}</div>`).join(''),
+  exp: (P = 'exp', A = doc.exp) => A.map((x, i) => `<div class="it"><div class="ir"><b>${ed(`${P}.${i}.role`, T[doc.lang]['role'])}</b>${dates(`${P}.${i}`, x)}</div>${has(x.org) || has(x.loc) ? `<div class="sub">${ed(`${P}.${i}.org`)}${has(x.loc) ? ' · ' + ed(`${P}.${i}.loc`) : ''}</div>` : ''}${x.bullets.some(has) ? `<ul>${x.bullets.map((b, j) => has(b) ? ed(`${P}.${i}.bullets.${j}`, '', 'li') : '').join('')}</ul>` : ''}</div>`).join(''),
+  edu: () => doc.edu.map((x, i) => `<div class="it"><div class="ir"><b>${ed(`edu.${i}.degree`, T[doc.lang]['degree'])}</b>${dates(`edu.${i}`, x)}</div>${has(x.org) || has(x.grade) ? `<div class="sub">${ed(`edu.${i}.org`)}${has(x.grade) ? ' · ' + ed(`edu.${i}.grade`) : ''}</div>` : ''}</div>`).join(''),
+  projects: () => doc.projects.map((x, i) => `<div class="it"><b>${ed(`projects.${i}.name`, T[doc.lang]['pname'])}</b>${has(x.desc) ? `<div class="sub">${ed(`projects.${i}.desc`)}</div>` : ''}</div>`).join(''),
   langs: () => doc.langs.length ? `<div class="ln">${doc.langs.map((x, i) => `<span><b>${ed(`langs.${i}.name`)}</b>${has(x.level) ? ': ' + ed(`langs.${i}.level`) : ''}</span>`).join('')}</div>` : '',
 };
 LISTS.forEach(k => BLOCK[k] = () => doc[k].length ? `<div class="tags">${doc[k].map((_, i) => ed(`${k}.${i}`)).join('')}</div>` : '');

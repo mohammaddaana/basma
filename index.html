@@ -604,6 +604,8 @@ const Parse = (() => {
         ctx.mode = k; addItems(d, k, rest); return;
       }
     }
+    if ((m = R(`^(?:with\\s+|i have\\s+|عندي\\s+|لدي\\s+)?(\\d+\\+?)\\s*(?:years?|yrs|سنوات|سنين|سنه)\\s+(?:of\\s+)?(?:experience|خبره)(?:\\s+(?:in|في|ب)\\s+(.+))?$`).exec(c2))) { ctx.years = { n: m[1], where: clean(m[2] || '') }; return; }
+    if ((m = R(`^(?:i am\\s+|i'm\\s+|انا\\s+)?(?:specialized|specializing|specialised|specialising|متخصص|متخصصه|مختص|مختصه)\\s+(?:in|at|في|ب)\\s*(.+)$`).exec(c2))) { (ctx.spec ||= []).push(clean(m[1])); return; }
     if (PERSONAL.test(c2) || OBJ.test(c2) || R(`^(?:عندي|لدي|i have|my)\\s+(?:an?\\s+)?(?:portfolio|بورتفوليو|معرض اعمال)${E}`).test(c2) && !/\//.test(c2)) return ctx.unused.push(c2);
     if ((m = R(`^(?:experience|work experience|الخبره|الخبرات|خبرتي)\\s*:\\s*(.+)$`).exec(c2))) {
       ctx.mode = 'exp'; if (EXP.test(m[1]) && parseExp(m[1], d, present)) return;
@@ -698,7 +700,8 @@ const Parse = (() => {
     const s = [], e = d.edu[0], x = d.exp[0];
     if (ar) {
       let a = d.p.title || '';
-      if (a && R('^(?:طالبه|طالب)').test(a) && e?.org) a += ' في ' + e.org;
+      if (a && d._yrs) a += ` بخبرة ${d._yrs.n} سنوات${d._yrs.where ? ' في ' + d._yrs.where : ''}`;
+      else if (a && R('^(?:طالبه|طالب)').test(a) && e?.org) a += ' في ' + e.org;
       else if (a && x?.org) a += ' لدى ' + x.org;
       if (d.certs.length) a += (a ? '، ' : '') + (female ? 'حاصلة' : 'حاصل') + ' على ' + (d.certs.length > 1 ? 'شهادات ' : 'شهادة ') + join(d.certs.slice(0, 3).map(c => c.replace(/\s*\(.*\)$/, '')));
       if (a) s.push(a + '.');
@@ -708,7 +711,8 @@ const Parse = (() => {
       if (d.hobbies.length) s.push((female ? 'شغوفة ' : 'شغوف ') + join(d.hobbies.slice(0, 2).map(h => (isAr(h[0]) ? 'ب' : 'بـ') + h)) + '.');
     } else {
       let a = d.p.title || '';
-      if (a && /student/i.test(a) && e?.org) a += ' at ' + e.org;
+      if (a && d._yrs) a += ` with ${d._yrs.n} years of experience${d._yrs.where ? ' in ' + d._yrs.where : ''}`;
+      else if (a && /student/i.test(a) && e?.org) a += ' at ' + e.org;
       else if (a && x?.org) a += ' at ' + x.org;
       if (d.certs.length) a += (a ? ', ' : '') + 'certified in ' + join(d.certs.slice(0, 3).map(c => c.replace(/\s*\(.*\)$/, '')));
       if (a) s.push(cap(a) + '.');
@@ -760,9 +764,12 @@ const Parse = (() => {
       if (uni && e.degree && e.end !== present && !R(`${B}(?:بكالوريوس|بكالوريس|ماجستير|دكتوراه|دبلوم|توجيهي|bachelor|master|ph\\.?d|diploma|b\\.?sc|m\\.?sc|b\\.?a|m\\.?a|mba|bsn|ba|ma)(?!\\p{L})`).test(e.degree)) e.degree = d.lang === 'ar' ? 'بكالوريوس ' + e.degree : "Bachelor's in " + e.degree;
     }
     if (d.exp.length && !d.exp[0].role && !d.p.title) { const sk = norm(d.skills.join(' | ')), g = ROLE_FROM_SKILL.find(([re]) => R(`${B}(?:${re})${E}`).test(sk)); if (g) d.exp.filter(e => !e.role).forEach(e => e.role = d.lang === 'ar' ? g[1] : g[2]); }
+    d._yrs = ctx.years;
     const female = FEMALE.test(norm(text).replace(/ة/g, 'ه'));
     if (!d.summary) d.summary = summaryFor(d, female);
-    if (d.exp.length === 1 && !d.exp[0].role && d.p.title && !R('^(?:طالبه|طالب|student|خريج|خريجه|graduate)').test(d.p.title)) d.exp[0].role = d.p.title;
+    delete d._yrs;
+    if (d.p.title && !R('^(?:طالبه|طالب|student|خريج|خريجه|graduate|recent graduate)').test(d.p.title)) d.exp.filter(e => !e.role).forEach(e => e.role = d.p.title);
+    if (ctx.spec && d.exp.length) d.exp[0].bullets.unshift(...ctx.spec.map(x => d.lang === 'ar' ? 'متخصص في ' + x : 'Specialized in ' + x));
     if (!d.p.title && d.exp[0]?.role && !structured && !R('^قسم').test(d.exp[0].role)) d.p.title = d.exp[0].role;
     d.name = d.p.name || '';
     return { doc: d, unused: ctx.unused };
@@ -911,9 +918,9 @@ function dates(path, x) {
 }
 const BLOCK = {
   summary: () => has(doc.summary) ? `<p>${ed('summary')}</p>` : '',
-  exp: (P = 'exp', A = doc.exp) => A.map((x, i) => `<div class="it"><div class="ir"><b>${ed(`${P}.${i}.role`, t('role'))}</b>${dates(`${P}.${i}`, x)}</div>${has(x.org) || has(x.loc) ? `<div class="sub">${ed(`${P}.${i}.org`)}${has(x.loc) ? ' · ' + ed(`${P}.${i}.loc`) : ''}</div>` : ''}${x.bullets.some(has) ? `<ul>${x.bullets.map((b, j) => has(b) ? ed(`${P}.${i}.bullets.${j}`, '', 'li') : '').join('')}</ul>` : ''}</div>`).join(''),
-  edu: () => doc.edu.map((x, i) => `<div class="it"><div class="ir"><b>${ed(`edu.${i}.degree`, t('degree'))}</b>${dates(`edu.${i}`, x)}</div>${has(x.org) || has(x.grade) ? `<div class="sub">${ed(`edu.${i}.org`)}${has(x.grade) ? ' · ' + ed(`edu.${i}.grade`) : ''}</div>` : ''}</div>`).join(''),
-  projects: () => doc.projects.map((x, i) => `<div class="it"><b>${ed(`projects.${i}.name`, t('pname'))}</b>${has(x.desc) ? `<div class="sub">${ed(`projects.${i}.desc`)}</div>` : ''}</div>`).join(''),
+  exp: (P = 'exp', A = doc.exp) => A.map((x, i) => `<div class="it"><div class="ir"><b>${ed(`${P}.${i}.role`, T[doc.lang]['role'])}</b>${dates(`${P}.${i}`, x)}</div>${has(x.org) || has(x.loc) ? `<div class="sub">${ed(`${P}.${i}.org`)}${has(x.loc) ? ' · ' + ed(`${P}.${i}.loc`) : ''}</div>` : ''}${x.bullets.some(has) ? `<ul>${x.bullets.map((b, j) => has(b) ? ed(`${P}.${i}.bullets.${j}`, '', 'li') : '').join('')}</ul>` : ''}</div>`).join(''),
+  edu: () => doc.edu.map((x, i) => `<div class="it"><div class="ir"><b>${ed(`edu.${i}.degree`, T[doc.lang]['degree'])}</b>${dates(`edu.${i}`, x)}</div>${has(x.org) || has(x.grade) ? `<div class="sub">${ed(`edu.${i}.org`)}${has(x.grade) ? ' · ' + ed(`edu.${i}.grade`) : ''}</div>` : ''}</div>`).join(''),
+  projects: () => doc.projects.map((x, i) => `<div class="it"><b>${ed(`projects.${i}.name`, T[doc.lang]['pname'])}</b>${has(x.desc) ? `<div class="sub">${ed(`projects.${i}.desc`)}</div>` : ''}</div>`).join(''),
   langs: () => doc.langs.length ? `<div class="ln">${doc.langs.map((x, i) => `<span><b>${ed(`langs.${i}.name`)}</b>${has(x.level) ? ': ' + ed(`langs.${i}.level`) : ''}</span>`).join('')}</div>` : '',
 };
 LISTS.forEach(k => BLOCK[k] = () => doc[k].length ? `<div class="tags">${doc[k].map((_, i) => ed(`${k}.${i}`)).join('')}</div>` : '');

@@ -24,6 +24,7 @@ const ICONS = {
   palette: 'M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1 3.7A1.6 1.6 0 0 1 12 22ZM7.5 10.5h.01M10.5 7h.01M15 7.5h.01',
   translate: 'm5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6',
   check: 'M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3',
+  scan: 'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',
 };
 $('#sprite').innerHTML = Object.entries(ICONS).map(([k, d]) => `<symbol id="i-${k}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join('');
 const ic = (n, tip) => `<svg class="i"><use href="#i-${n}"/></svg>`;
@@ -343,7 +344,7 @@ function showCheck() {
 const SECNAME = s => s === 'p' ? t('personal') : secTitle(s);
 function renderCheck() {
   const empty = !strings(doc).length && !has(doc.p.email) && !has(doc.p.phone);
-  $('#scanFab').hidden = empty; if (empty) { if ($('#checkBox')) closeModal(); return; }
+  $$('[data-act=check]').forEach(b => b.hidden = empty); if (empty) { if ($('#checkBox')) closeModal(); return; }
   const { out, score } = checks();
   const badge = $('#scoreBadge'); if (badge) { badge.textContent = score; badge.className = 'badge ' + (score >= 85 ? 'good' : score >= 60 ? 'mid' : 'low'); }
   const box = $('#checkBox'); if (!box) return;

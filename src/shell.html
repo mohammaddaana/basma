@@ -138,10 +138,12 @@ input,textarea,select{min-width:0}
 .canvas.scanning .scanline{display:block;animation:scan 2.8s ease-in-out}
 @keyframes scan{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(var(--sh,100cqh))}}
 .canvas{container-type:size}
-.fab{position:absolute;bottom:16px;inset-inline-end:16px;z-index:6;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;box-shadow:0 10px 30px #0000002e}
-.fab[hidden]{display:none}
-.fab:hover{border-color:var(--acc);color:var(--acc)}
-.fab:disabled{opacity:.7}
+.fab{position:absolute;bottom:18px;inset-inline-end:18px;z-index:6;display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;padding-inline:6px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#000));color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 28px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .15s,box-shadow .15s}
+.fab .fi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff2e}
+.fab:hover{transform:translateY(-2px);box-shadow:0 14px 34px color-mix(in srgb,var(--acc) 55%,transparent)}
+.fab:disabled{opacity:.75;transform:none}.fab:disabled .fi{animation:pulse 1s infinite}
+@keyframes pulse{50%{background:#ffffff66}}
+.scanb{display:none}
 .bar{position:absolute;bottom:16px;inset-inline:0;margin:auto;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:4px;padding:5px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0000002e}
 .bar .ib:hover{background:var(--field);box-shadow:none}
 .bar .btn.pri{border-radius:11px;padding:8px 16px}
@@ -260,7 +262,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px}
 }
 :root{--dirx:1}[dir=rtl]{--dirx:-1}
 @media (max-width:760px){
- .brand span,.top .sep{display:none}
+ .top .sep{display:none}
  .top{gap:6px;padding:6px 10px;min-height:48px}
  .top .ib{width:34px;height:34px}
  .docname{font-size:13px;padding:4px 6px}
@@ -274,13 +276,15 @@ details summary{cursor:pointer;font-weight:600;font-size:13px}
  .canvas{padding:10px 10px 74px}
  .bar{bottom:10px}
  .bar .zoom{display:none}
- .fab{bottom:76px;padding:8px;border-radius:50%}.fab [data-t]{display:none}
+ .fab,.pages,.docname{display:none!important}.scanb:not([hidden]){display:inline-grid;color:var(--acc)}
+ .brand span{display:inline}.top{gap:6px}
  .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
  .tabs button{border:0;background:none;padding:8px 0 6px;display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mut)}
  .tabs button.on{color:var(--acc)}
  [data-tip]:hover::after{display:none}
  .toast{bottom:auto;top:58px}
 }
+@media (max-width:400px){.brand span{display:none}.top{padding-inline:8px}.top .group{gap:0}.top .ib{width:34px;height:34px}}
 @media print{
  @page{size:A4;margin:0}
  body{display:block;height:auto;overflow:visible;background:#fff}
@@ -324,7 +328,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px}
   <aside class="panel left" id="left"></aside>
   <section class="stage">
     <div class="canvas" id="canvas"><div class="pw" id="pw"><div id="sheets"></div></div><div class="scanline"></div></div>
-    <button class="fab" id="scanFab" data-act="check"><svg class="i"><use href="#i-check"/></svg><span data-t="scan"></span><span class="badge" id="scoreBadge"></span></button>
+    <button class="fab" id="scanFab" data-act="check"><span class="fi"><svg class="i"><use href="#i-scan"/></svg></span><span data-t="scan"></span></button>
     <div class="bar">
       <div class="zoom row" style="gap:0">
         <button class="ib" data-act="zout" data-tip-t="zoomOut"><svg class="i"><use href="#i-minus"/></svg></button>
@@ -335,6 +339,7 @@ details summary{cursor:pointer;font-weight:600;font-size:13px}
       </div>
       <div class="seg" id="cvLang" data-tip-t="cvLang"><button data-act="cvlang" data-l="ar">ع</button><button data-act="cvlang" data-l="en">EN</button></div>
       <button class="ib" data-act="translate" data-tip-t="translate"><svg class="i"><use href="#i-translate"/></svg></button>
+      <button class="ib scanb" data-act="check" data-tip-t="scan"><svg class="i"><use href="#i-scan"/></svg></button>
       <span class="pages" id="pages"></span>
       <button class="btn pri" data-act="pdf"><svg class="i"><use href="#i-download"/></svg><span data-t="download"></span></button>
     </div>

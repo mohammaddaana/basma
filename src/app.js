@@ -44,7 +44,7 @@ const T = {
     page1: 'صفحة واحدة', pagesN: n => `${n} صفحات`, page2: 'صفحتان',
     replaceT: 'عندك محتوى بالسيرة الحالية', replaceQ: 'بدك أستبدله بالسيرة الجديدة، ولا أفتح سيرة جديدة منفصلة؟', replace: 'استبدال', separate: 'سيرة جديدة منفصلة', cancel: 'إلغاء', close: 'إغلاق',
     emptyWrite: 'اكتب شوية معلومات عن حالك أول.', built: 'تم بناء السيرة. راجعها وعدّل أي شي مباشرة على الصفحة.', reading: 'جاري قراءة الملف…', fileFail: 'ما قدرت أقرأ الملف. جرّب PDF أو Word (docx) أو نص.', pdfNet: 'قراءة ملفات PDF بتحتاج إنترنت أول مرة. جرّب ملف Word أو انسخ النص والصقه.', noText: 'الملف ما فيه نص يمكن قراءته (ممكن يكون صورة ممسوحة).',
-    open: 'فتح', dup: 'نسخ', backup: 'تنزيل نسخة احتياطية', restore: 'استيراد نسخة احتياطية', imported: 'مستوردة', sure: 'متأكد؟', copySuffix: ' (نسخة)', badBackup: 'هذا الملف مش نسخة احتياطية من بصمة. ما تغيّر شي.', restored: n => `تم استيراد ${n} سيرة.`,
+    open: 'فتح', imported: 'مستوردة', sure: 'متأكد؟', wipe: 'امسح كل بياناتي', wipeT: 'مسح كل البيانات', wipeQ: 'رح تنمسح كل السير الذاتية والإعدادات من هذا الجهاز، وما في طريقة ترجعها. متأكد؟', wipeYes: 'امسح كل شي', libPriv: 'سيرك محفوظة على هذا الجهاز بس. ما بتنبعث لأي مكان.',
     trTitle: 'ترجمة السيرة', onT: 'ترجمة أونلاين', onQ: 'في إنترنت، فبنقدر نترجم عن طريق خدمة ترجمة Google أونلاين (أدق)، بس نص السيرة رح ينبعت إلهم. بتوافق؟', onYes: 'ترجم أونلاين', onLocal: 'ترجم محليًا', onWork: 'جاري الترجمة أونلاين…', onFail: 'ما قدرنا نوصل لخدمة الترجمة (تأكد من الإنترنت وجرب كمان شوي).', trWork: 'جاري الترجمة داخل متصفحك…', trDl: 'المتصفح بنزّل ملف الترجمة (مرة وحدة)…', trNo: 'ما في إنترنت، وهالمتصفح ما فيه ترجمة محلية (موجودة بـ Google Chrome). اتصل بالنت وجرّب مرة تانية. هلأ عملتلك نسخة جديدة عناوينها مترجمة، بس الكلام نفسه لازم تترجمه بإيدك.', trTimeout: 'الترجمة طوّلت كثير فوقفتها. عملتلك نسخة عناوينها مترجمة، والكلام الباقي ترجمه بإيدك.', trDone: 'تمت الترجمة بنسخة جديدة. راجع الأسماء والمصطلحات.', trLeft: n => `${n} نص لسا بالعربي، شوف فحص السيرة.`,
     langSwitchT: 'تغيير لغة السيرة', langSwitchQ: 'محتوى السيرة مكتوب بلغة ثانية. شو بتحب؟', trCopy: 'ترجمة لنسخة جديدة', onlyLabels: 'غيّر العناوين بس',
     ck: { name: 'أضف اسمك الكامل', title: 'أضف المسمى الوظيفي', contact: 'أضف إيميل أو رقم هاتف', summary: 'أضف نبذة قصيرة عنك', summaryLong: 'النبذة طويلة، خليها 2-4 جمل', expEdu: 'أضف خبرة أو تعليم', dates: 'تواريخ ناقصة', org: 'اسم الجهة ناقص', longB: 'نقطة طويلة، اختصرها', skills: 'أضف 3 مهارات على الأقل', foreign: 'نص بلغة ثانية', pages: 'السيرة أطول من صفحتين', and: ' و', junk: 'أسطر مقطوعة دخلت كوظائف', junkFix: 'احذفها' , role: 'المسمى الوظيفي ناقص', atsStray: 'حرف أو رمز زايد ممكن يلخبط الـATS', atsLong: 'نص طويل بخانة قصيرة (غالبًا مكانه النبذة أو الإنجازات)', atsOk: 'سيرتك مقروءة صح لأنظمة الـATS', atsBad: n => `في ${n} أشياء ممكن تلخبط أنظمة الـATS، اضغط على أي وحدة عشان تصلحها:`, dragHint: 'اسحب عشان تغيّر الترتيب', atsCols: 'القالب بعمودين، وبعض أنظمة الـATS بتقرأه بترتيب غلط', atsColsFix: 'حوّل للكلاسيكي', atsTitle: 'عنوان قسم غير معروف، أنظمة الـATS ممكن ما تتعرف عليه', atsSym: 'رموز أو إيموجي بعض أنظمة الـATS ما بتقرأها', atsLang: 'الإعلان بالإنجليزي وسيرتك عربي. قدّم بنسخة إنجليزية عشان أنظمة الـATS تطابقها.', atsLangAr: 'الإعلان بالعربي وسيرتك إنجليزي. قدّم بنسخة عربية.', atsView: 'شوف سيرتك بعيون الـATS', atsViewT: 'هيك بيقرأ نظام الـATS سيرتك', atsViewHint: 'أنظمة التوظيف بتقرأ السيرة كنص عادي من فوق لتحت. إذا الكلام هون مرتب، بتنقرأ صح عندهم.' } },
@@ -61,7 +61,7 @@ const T = {
     page1: '1 page', pagesN: n => `${n} pages`, page2: '2 pages',
     replaceT: 'This resume already has content', replaceQ: 'Replace it with the new one, or open a separate new resume?', replace: 'Replace', separate: 'Separate resume', cancel: 'Cancel', close: 'Close',
     emptyWrite: 'Write a few lines about yourself first.', built: 'Your CV is ready. Review it and edit anything right on the page.', reading: 'Reading the file…', fileFail: "Couldn't read that file. Try PDF, Word (docx) or text.", pdfNet: 'Reading PDFs needs internet the first time. Try a Word file or paste the text.', noText: 'No readable text in this file (it may be a scanned image).',
-    open: 'Open', dup: 'Duplicate', backup: 'Download backup', restore: 'Import backup', imported: 'imported', sure: 'Sure?', copySuffix: ' (copy)', badBackup: 'This is not a Basma backup. Nothing changed.', restored: n => `Imported ${n} resume(s).`,
+    open: 'Open', imported: 'imported', sure: 'Sure?', wipe: 'Delete all my data', wipeT: 'Delete all data', wipeQ: 'All resumes and settings will be deleted from this device. This cannot be undone. Are you sure?', wipeYes: 'Delete everything', libPriv: 'Your resumes are saved on this device only. Nothing is sent anywhere.',
     trTitle: 'Translate CV', onT: 'Online translation', onQ: 'You are online, so we can translate with Google’s online service (more accurate), but your CV text will be sent to it. OK?', onYes: 'Translate online', onLocal: 'Translate locally', onWork: 'Translating online…', onFail: 'Couldn’t reach the translation service (check your connection and try again).', trWork: 'Translating inside your browser…', trDl: 'Your browser is downloading the language pack (once)…', trNo: 'You\'re offline and this browser has no local translator (Google Chrome has one). Connect and try again. For now I made a new copy with translated headings; translate the text yourself.', trTimeout: 'Translation took too long, so I stopped it. The copy has translated headings and the CV check flags the rest.', trDone: 'Translated into a new copy. Review names and terms.', trLeft: n => `${n} text(s) still in Arabic — see CV check.`,
     langSwitchT: 'Change CV language', langSwitchQ: 'The content is written in the other language. What would you like?', trCopy: 'Translate to a new copy', onlyLabels: 'Only switch headings',
     ck: { name: 'Add your full name', title: 'Add a job title', contact: 'Add an email or phone', summary: 'Add a short summary', summaryLong: 'Summary is long; keep it to 2–4 sentences', expEdu: 'Add experience or education', dates: 'Missing dates', org: 'Missing company', longB: 'Long bullet; shorten it', skills: 'Add at least 3 skills', foreign: 'Text in another language', pages: 'CV is longer than 2 pages', and: ' & ', junk: 'broken lines saved as jobs', junkFix: 'Delete them', role: 'Missing job title', atsStray: 'ATS: stray letter or symbol', atsLong: 'ATS: long text in a short field (it likely belongs in the summary or bullets)', atsOk: 'Your CV reads correctly for ATS', atsBad: n => `${n} thing(s) may confuse an ATS. Click one to fix it:`, dragHint: 'Drag to reorder', atsCols: 'ATS: two-column layout; some hiring systems read it out of order', atsColsFix: 'Use Classic', atsTitle: 'ATS: unusual heading, systems may not recognise it', atsSym: 'ATS: symbols or emoji some systems can’t read', atsLang: 'ATS: the ad is in English but your CV is Arabic. Apply with an English copy.', atsLangAr: 'ATS: the ad is in Arabic but your CV is English. Apply with an Arabic copy.', atsView: 'See what an ATS reads', atsViewT: 'What an ATS reads', atsViewHint: 'Hiring systems read your CV as plain text, top to bottom. If it reads in order here, it will read well there.' } },
@@ -258,7 +258,7 @@ function accHTML(s) {
   return `<div class="acc${open ? ' open' : ''}${off ? ' off' : ''}" data-acc="${s}"><div class="ah" data-act="acc" data-s="${s}"><b>${esc(title)}</b>${n !== '' ? `<span class="cnt">${n}</span>` : ''}${tools}${ic('down').replace('class="i"', 'class="i chev"')}</div><div class="ab">${body}</div></div>`;
 }
 function renderLeft() {
-  const intake = isEmpty(doc) ? `<div class="card intake start"><h3>${ic('spark')}${t('startT')}</h3><p>${t('writeHint')}</p><div class="row"><button class="btn pri full" data-act="intake">${ic('edit')}${t('writeBtn')}</button><button class="btn" data-act="upload">${ic('upload')}${t('uploadCv')}</button></div></div>` : '';
+  const intake = isEmpty(doc) ? `<div class="card intake start"><h3>${ic('spark')}${t('startT')}</h3><p>${t('writeHint')}</p><div class="row"><button class="btn pri full" data-act="intake">${ic('edit')}${t('writeBtn')}</button><button class="btn" data-act="upload">${ic('upload')}${t('uploadCv')}</button></div><p class="priv">${ic('check')} ${t('privacy')}</p></div>` : '';
   $('#left').innerHTML = `<div class="ph">${ic('edit')}<span>${t('content')}</span><button class="ib sm x" data-act="pleft" aria-label="${t('close')}">${ic('x')}</button></div><div class="pb">${intake}
       ${unused.length ? `<div class="note warn">${t('unusedT')}<ul>${unused.map(u => `<li>${esc(u)}</li>`).join('')}</ul><div class="row"><button class="btn" data-act="unused-add">${t('toSummary')}</button><button class="btn" data-act="unused-x">${t('dismiss')}</button></div></div>` : ''}
     ${['p', ...doc.order].map(accHTML).join('')}<button class="btn ghost" data-act="sadd">${ic('plus')}${t('addSec')}</button></div>`;
@@ -487,7 +487,6 @@ async function pdfText(buf) {
 }
 async function handleFile(f) {
   const n = f.name.toLowerCase();
-  if (n.endsWith('.json')) return importBackup(f);
   toast(t('reading'), 6000);
   let text;
   try {
@@ -506,19 +505,12 @@ function libHTML() {
   const docs = Object.values(store.docs).sort((a, b) => b.updated - a.updated);
   const fmt = new Intl.DateTimeFormat(ui.lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
   return `<div class="lib">${docs.map(d => `<div class="lr${d.id === doc.id ? ' cur' : ''}"><div><b>${esc(d.name || t('untitled'))}${d.imported ? `<span class="tag">${t('imported')}</span>` : ''}</b><small>${d.lang === 'ar' ? 'العربية' : 'English'} · <bdi>${fmt.format(d.updated)}</bdi></small></div>
-    <button class="btn" data-act="lopen" data-id="${d.id}">${t('open')}</button><button class="ib sm" data-act="ldup" data-id="${d.id}" title="${t('dup')}">${ic('copy')}</button><button class="ib sm" data-act="ldel" data-id="${d.id}" title="${t('del')}">${ic('trash')}</button></div>`).join('')}</div>`;
+    <button class="btn sm" data-act="lopen" data-id="${d.id}">${t('open')}</button><button class="ib sm" data-act="ldel" data-id="${d.id}" title="${t('del')}">${ic('trash')}</button></div>`).join('')}</div><p class="libp">${ic('check')} ${t('libPriv')}</p>`;
 }
 function showLib() {
-  modal(t('library'), libHTML(), `<button class="btn" data-act="restore">${ic('upload')}${t('restore')}</button><button class="btn" data-act="backup">${ic('download')}${t('backup')}</button><button class="btn pri" data-act="new">${ic('plus')}${t('newCv')}</button>`);
+  modal(t('library'), libHTML(), `<button class="btn danger" data-act="wipe">${ic('trash')}${t('wipe')}</button><button class="btn pri" data-act="new">${ic('plus')}${t('newCv')}</button>`).classList.add('libm');
 }
 function download(name, blob) { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
-async function importBackup(f) {
-  let data; try { data = JSON.parse(await f.text()); } catch { return toast(t('badBackup'), 5000); }
-  const list = data?.app === 'basma' ? data.docs : data?.p && data?.order ? [data] : null;
-  if (!Array.isArray(list) || !list.every(d => d && d.p && Array.isArray(d.order))) return toast(t('badBackup'), 5000);
-  list.forEach(d => { const x = Object.assign(blank(d.lang || 'ar'), d, { id: uid(), imported: true }); store.docs[x.id] = x; });
-  persist(); toast(t('restored')(list.length)); if ($('.modal')) showLib();
-}
 
 /* ---------- translation (browser-local only) ---------- */
 const TERMS = [['حتى الآن', 'Present'], ['اللغة الأم', 'Native'], ['ممتاز', 'Fluent'], ['جيد جدًا', 'Very good'], ['جيد', 'Good'], ['متوسط', 'Intermediate'], ['مبتدئ', 'Basic'], ['العربية', 'Arabic'], ['الإنجليزية', 'English'], ['الفرنسية', 'French'], ['الألمانية', 'German'], ['التركية', 'Turkish'], ['الإسبانية', 'Spanish'],
@@ -673,15 +665,16 @@ const ACT = {
   goto: el => { closeModal(); if (innerWidth <= 760) ui.view = 'preview'; else { if (ui.left === false) ui.left = true; openSec(el.dataset.s, false); } applyUI(); layout(); setTimeout(() => glow(el.dataset.s, el.dataset.q), 60); },
   mclose: closeModal,
   lopen: el => { closeModal(); openDoc(el.dataset.id); },
-  ldup: el => { const c = JSON.parse(JSON.stringify(store.docs[el.dataset.id])); c.id = uid(); c.name = (c.name || t('untitled')) + t('copySuffix'); c.updated = Date.now(); store.docs[c.id] = c; persist(); showLib(); },
   ldel: el => {
     if (!el.classList.contains('sure')) { el.classList.add('sure'); el.innerHTML = `<b style="font-size:11px">${t('sure')}</b>`; el.style.width = 'auto'; el.style.padding = '0 8px'; return; }
     const id = el.dataset.id; delete store.docs[id];
     if (id === doc.id) { const rest = Object.values(store.docs).sort((a, b) => b.updated - a.updated)[0]; rest ? openDoc(rest.id) : newDoc(); }
     persist(); showLib();
   },
-  backup: () => download(`basma-backup-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify({ app: 'basma', version: 2, docs: Object.values(store.docs) }, null, 1)], { type: 'application/json' })),
-  restore: () => { const f = $('#fileIn'); f.dataset.mode = 'json'; f.click(); },
+  wipe: async () => {
+    if (await ask(t('wipeT'), t('wipeQ'), [['cancel', t('cancel')], ['ok', t('wipeYes')]]) !== 'ok') return;
+    clearTimeout(saveT); localStorage.removeItem(KEY); localStorage.removeItem(UIKEY); location.reload();
+  },
 };
 function printPdf() { const tt = document.title; document.title = fileName(); $$('#sheets [data-f]').forEach(e => e.blur()); window.print(); document.title = tt; }
 const fileName = () => (doc.name || doc.p.name || 'CV').replace(/[\\/:*?"<>|]/g, '').trim() || 'CV';
@@ -792,7 +785,7 @@ function focusField(path, end) {
   const el = $(`#sheets [data-f="${path}"]`); if (!el) return; el.focus();
   if (end) { const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 }
-$('#fileIn').addEventListener('change', async e => { const f = e.target.files[0], mode = e.target.dataset.mode; e.target.value = ''; delete e.target.dataset.mode; if (!f) return; mode === 'json' ? importBackup(f) : handleFile(f); });
+$('#fileIn').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) handleFile(f); });
 // Drag & drop a CV file anywhere.
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) handleFile(f); });

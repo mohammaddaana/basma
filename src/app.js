@@ -35,7 +35,7 @@ const T = {
     content: 'المحتوى', preview: 'المعاينة', design: 'التصميم', download: 'تحميل PDF', zoomIn: 'تكبير', zoomOut: 'تصغير', fit: 'ملاءمة الشاشة', translate: 'ترجمة السيرة لنسخة باللغة الثانية', cvLang: 'لغة السيرة',
     writeTitle: 'اكتب عن نفسك وبصمة بترتبها لك', writeHint: 'اكتب بكلامك العادي: اسمك وعمرك، دراستك، خبراتك، شهاداتك، دوراتك، لغاتك وهواياتك. بصمة بتفهم الكلام وبتقسمه على أقسام السيرة.',
     writePh: 'مثال: أنا محمد دعنا عمري 23، طالب ذكاء اصطناعي في جامعة الزرقاء. حاصل على شهادة AI-900. هواياتي أبرمج وأطور فايب كود. اللغات عربي وإنجليزي. دورات كمبيوتر فيجن، جافا، بايثون.',
-    build: 'ابنِ السيرة', addSec: 'إضافة قسم', secReady: 'أقسام السيرة', secNew: 'أقسام إضافية', hiddenNow: 'مخفي — اضغط لإظهاره', hasItems: 'فيه محتوى', emptyNow: 'فاضي', scan: 'افحص السيرة', scanning: 'جاري فحص الصفحة…', delSec: 'حذف هذا القسم', custHint: 'المحتوى (سطر لكل نقطة)', dlT: 'تحميل السيرة', dlPdf: 'للتقديم على الوظائف. اختر «حفظ كـ PDF» من النافذة اللي بتطلع.', dlWord: 'ملف .docx بتقدر تعدّله بـ Microsoft Word.', scoreGood: 'سيرتك قوية', scoreMid: 'في شغلات بسيطة لازم تنضبط', scoreLow: 'السيرة بدها شغل', checkHint: 'اضغط على أي ملاحظة عشان تروح لمكانها وتصلحها.', rewrite: 'اكتب عن نفسك من جديد', startT: 'ابدأ سيرتك', writeBtn: 'اكتب عن نفسك', privacy: 'كل شي بضل على جهازك، ما في شي بنبعث لأي مكان.', contentT: 'المحتوى',  uploadCv: 'ارفع سيرة', unusedT: 'جمل ما قدرت أحدد مكانها:', toSummary: 'أضفها للنبذة', dismiss: 'تجاهل',
+    build: 'ابنِ السيرة', addSec: 'إضافة قسم', secReady: 'أقسام السيرة', secNew: 'أقسام إضافية', hiddenNow: 'مخفي — اضغط لإظهاره', hasItems: 'فيه محتوى', emptyNow: 'فاضي', scan: 'افحص السيرة', scanning: 'جاري فحص الصفحة…', delSec: 'حذف هذا القسم', custHint: 'المحتوى (سطر لكل نقطة)', dlT: 'تحميل السيرة', dlPdf: 'للتقديم على الوظائف. اختر «حفظ كـ PDF» من النافذة اللي بتطلع.', dlWord: 'ملف .docx بتقدر تعدّله بـ Microsoft Word. الأفضل للتقديم عبر أنظمة الـATS إذا سيرتك عربي.', scoreGood: 'سيرتك قوية', scoreMid: 'في شغلات بسيطة لازم تنضبط', scoreLow: 'السيرة بدها شغل', checkHint: 'اضغط على أي ملاحظة عشان تروح لمكانها وتصلحها.', rewrite: 'اكتب عن نفسك من جديد', startT: 'ابدأ سيرتك', writeBtn: 'اكتب عن نفسك', privacy: 'كل شي بضل على جهازك، ما في شي بنبعث لأي مكان.', contentT: 'المحتوى',  uploadCv: 'ارفع سيرة', unusedT: 'جمل ما قدرت أحدد مكانها:', toSummary: 'أضفها للنبذة', dismiss: 'تجاهل',
     personal: 'المعلومات الشخصية', secTitle: 'عنوان القسم', name: 'الاسم الكامل', title: 'المسمى الوظيفي', email: 'البريد الإلكتروني', phone: 'الهاتف', location: 'المدينة / الدولة', link: 'رابط (LinkedIn / GitHub)', age: 'العمر',
     role: 'المسمى الوظيفي', org: 'الشركة / الجهة', start: 'من', end: 'إلى', loc: 'المكان', bullets: 'الإنجازات والمهام (سطر لكل نقطة)', degree: 'التخصص / الدرجة', school: 'الجامعة / المعهد', grade: 'المعدل / التقدير',
     pname: 'اسم المشروع', pdesc: 'وصف مختصر', lname: 'اللغة', level: 'المستوى', add: 'إضافة', addTag: 'اكتب واضغط Enter', hide: 'إخفاء / إظهار', moveUp: 'لفوق', moveDown: 'لتحت', del: 'حذف', newItem: 'عنصر جديد',
@@ -47,7 +47,7 @@ const T = {
     open: 'فتح', dup: 'نسخ', backup: 'تنزيل نسخة احتياطية', restore: 'استيراد نسخة احتياطية', imported: 'مستوردة', sure: 'متأكد؟', copySuffix: ' (نسخة)', badBackup: 'هذا الملف مش نسخة احتياطية من بصمة. ما تغيّر شي.', restored: n => `تم استيراد ${n} سيرة.`,
     trTitle: 'ترجمة السيرة', onT: 'ترجمة أونلاين', onQ: 'في إنترنت، فبنقدر نترجم عن طريق خدمة ترجمة Google أونلاين (أدق)، بس نص السيرة رح ينبعت إلهم. بتوافق؟', onYes: 'ترجم أونلاين', onLocal: 'ترجم محليًا', onWork: 'جاري الترجمة أونلاين…', onFail: 'ما قدرنا نوصل لخدمة الترجمة (تأكد من الإنترنت وجرب كمان شوي).', trWork: 'جاري الترجمة داخل متصفحك…', trDl: 'المتصفح بنزّل ملف الترجمة (مرة وحدة)…', trNo: 'ما في إنترنت، وهالمتصفح ما فيه ترجمة محلية (موجودة بـ Google Chrome). اتصل بالنت وجرّب مرة تانية. هلأ عملتلك نسخة جديدة عناوينها مترجمة، بس الكلام نفسه لازم تترجمه بإيدك.', trTimeout: 'الترجمة طوّلت كثير فوقفتها. عملتلك نسخة عناوينها مترجمة، والكلام الباقي ترجمه بإيدك.', trDone: 'تمت الترجمة بنسخة جديدة. راجع الأسماء والمصطلحات.', trLeft: n => `${n} نص لسا بالعربي، شوف فحص السيرة.`,
     langSwitchT: 'تغيير لغة السيرة', langSwitchQ: 'محتوى السيرة مكتوب بلغة ثانية. شو بتحب؟', trCopy: 'ترجمة لنسخة جديدة', onlyLabels: 'غيّر العناوين بس',
-    ck: { name: 'أضف اسمك الكامل', title: 'أضف المسمى الوظيفي', contact: 'أضف إيميل أو رقم هاتف', summary: 'أضف نبذة قصيرة عنك', summaryLong: 'النبذة طويلة، خليها 2-4 جمل', expEdu: 'أضف خبرة أو تعليم', dates: 'تواريخ ناقصة', org: 'اسم الجهة ناقص', longB: 'نقطة طويلة، اختصرها', skills: 'أضف 3 مهارات على الأقل', foreign: 'نص بلغة ثانية', pages: 'السيرة أطول من صفحتين', and: ' و', junk: 'أسطر مقطوعة دخلت كوظائف', junkFix: 'احذفها' } },
+    ck: { name: 'أضف اسمك الكامل', title: 'أضف المسمى الوظيفي', contact: 'أضف إيميل أو رقم هاتف', summary: 'أضف نبذة قصيرة عنك', summaryLong: 'النبذة طويلة، خليها 2-4 جمل', expEdu: 'أضف خبرة أو تعليم', dates: 'تواريخ ناقصة', org: 'اسم الجهة ناقص', longB: 'نقطة طويلة، اختصرها', skills: 'أضف 3 مهارات على الأقل', foreign: 'نص بلغة ثانية', pages: 'السيرة أطول من صفحتين', and: ' و', junk: 'أسطر مقطوعة دخلت كوظائف', junkFix: 'احذفها' , atsCols: 'القالب بعمودين، وبعض أنظمة الـATS بتقرأه بترتيب غلط', atsColsFix: 'حوّل للكلاسيكي', atsTitle: 'عنوان قسم غير معروف، أنظمة الـATS ممكن ما تتعرف عليه', atsSym: 'رموز أو إيموجي بعض أنظمة الـATS ما بتقرأها', atsLang: 'الإعلان بالإنجليزي وسيرتك عربي. قدّم بنسخة إنجليزية عشان أنظمة الـATS تطابقها.', atsLangAr: 'الإعلان بالعربي وسيرتك إنجليزي. قدّم بنسخة عربية.', atsView: 'شوف سيرتك بعيون الـATS', atsViewT: 'هيك بيقرأ نظام الـATS سيرتك', atsViewHint: 'أنظمة التوظيف بتقرأ السيرة كنص عادي من فوق لتحت. إذا الكلام هون مرتب، بتنقرأ صح عندهم.' } },
   en: { app: 'Basma', untitled: 'Untitled resume', saved: 'Saved on this device', newCv: 'New resume', library: 'My resumes', upload: 'Upload a CV (PDF / Word / text)', uiLang: 'العربية', theme: 'Dark / light',
     content: 'Content', preview: 'Preview', design: 'Design', download: 'Download PDF', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Fit to screen', translate: 'Translate into a copy in the other language', cvLang: 'CV language',
     writeTitle: 'Describe yourself, Basma organises it', writeHint: 'Write freely: name, age, studies, jobs, certificates, courses, languages and hobbies. Basma understands it and splits it into CV sections.',
@@ -64,7 +64,7 @@ const T = {
     open: 'Open', dup: 'Duplicate', backup: 'Download backup', restore: 'Import backup', imported: 'imported', sure: 'Sure?', copySuffix: ' (copy)', badBackup: 'This is not a Basma backup. Nothing changed.', restored: n => `Imported ${n} resume(s).`,
     trTitle: 'Translate CV', onT: 'Online translation', onQ: 'You are online, so we can translate with Google’s online service (more accurate), but your CV text will be sent to it. OK?', onYes: 'Translate online', onLocal: 'Translate locally', onWork: 'Translating online…', onFail: 'Couldn’t reach the translation service (check your connection and try again).', trWork: 'Translating inside your browser…', trDl: 'Your browser is downloading the language pack (once)…', trNo: 'You\'re offline and this browser has no local translator (Google Chrome has one). Connect and try again. For now I made a new copy with translated headings; translate the text yourself.', trTimeout: 'Translation took too long, so I stopped it. The copy has translated headings and the CV check flags the rest.', trDone: 'Translated into a new copy. Review names and terms.', trLeft: n => `${n} text(s) still in Arabic — see CV check.`,
     langSwitchT: 'Change CV language', langSwitchQ: 'The content is written in the other language. What would you like?', trCopy: 'Translate to a new copy', onlyLabels: 'Only switch headings',
-    ck: { name: 'Add your full name', title: 'Add a job title', contact: 'Add an email or phone', summary: 'Add a short summary', summaryLong: 'Summary is long; keep it to 2–4 sentences', expEdu: 'Add experience or education', dates: 'Missing dates', org: 'Missing company', longB: 'Long bullet; shorten it', skills: 'Add at least 3 skills', foreign: 'Text in another language', pages: 'CV is longer than 2 pages', and: ' & ', junk: 'broken lines saved as jobs', junkFix: 'Delete them' } },
+    ck: { name: 'Add your full name', title: 'Add a job title', contact: 'Add an email or phone', summary: 'Add a short summary', summaryLong: 'Summary is long; keep it to 2–4 sentences', expEdu: 'Add experience or education', dates: 'Missing dates', org: 'Missing company', longB: 'Long bullet; shorten it', skills: 'Add at least 3 skills', foreign: 'Text in another language', pages: 'CV is longer than 2 pages', and: ' & ', junk: 'broken lines saved as jobs', junkFix: 'Delete them', atsCols: 'ATS: two-column layout; some hiring systems read it out of order', atsColsFix: 'Use Classic', atsTitle: 'ATS: unusual heading, systems may not recognise it', atsSym: 'ATS: symbols or emoji some systems can’t read', atsLang: 'ATS: the ad is in English but your CV is Arabic. Apply with an English copy.', atsLangAr: 'ATS: the ad is in Arabic but your CV is English. Apply with an Arabic copy.', atsView: 'See what an ATS reads', atsViewT: 'What an ATS reads', atsViewHint: 'Hiring systems read your CV as plain text, top to bottom. If it reads in order here, it will read well there.' } },
 };
 const LBL = {
   ar: { summary: 'نبذة مهنية', exp: 'الخبرات العملية', edu: 'التعليم', projects: 'المشاريع', skills: 'المهارات', certs: 'الشهادات', courses: 'الدورات التدريبية', langs: 'اللغات', hobbies: 'الهوايات والاهتمامات', name: 'الاسم الكامل', title: 'المسمى الوظيفي', present: 'حتى الآن', age: n => `العمر ${n}` },
@@ -318,6 +318,11 @@ function checks() {
   const fs = foreign ? strings(doc).filter(([v]) => foreign.test(v)) : [];
   if (fs.length) add('bad', `${c.foreign} (${fs.length}): ${fs.slice(0, 3).map(([v]) => `«${v.slice(0, 30)}»`).join('، ')}`, fs[0][1]);
   if (pages > 2) add('warn', c.pages, 'exp');
+  // ATS: layouts and text that hiring systems misread.
+  if (doc.template === 'modern') out.push({ lvl: 'warn', msg: c.atsCols, s: 'p', fix: 'atsclassic', fixT: c.atsColsFix });
+  doc.order.filter(s => vis(s) && !isC(s) && has(doc.titles[s]) && Parse.norm(doc.titles[s].trim()) !== Parse.norm(L()[s] || '')).forEach(s => add('warn', `${c.atsTitle}: «${doc.titles[s]}»`, s));
+  const sym = strings(doc).find(([v]) => /[\p{Extended_Pictographic}\u2600-\u27BF\uE000-\uF8FF]/u.test(v));
+  if (sym) add('warn', `${c.atsSym}: «${sym[0].slice(0, 30)}»`, sym[1]);
   const score = Math.max(0, 100 - out.filter(x => x.lvl === 'bad').length * 15 - out.filter(x => x.lvl === 'warn').length * 5);
   return { out, score };
 }
@@ -338,7 +343,7 @@ function placeCheck() {
 }
 addEventListener('resize', placeCheck);
 function showCheck() {
-  modal(t('check'), `<div id="checkBox"></div><div class="sh">${t('job')}</div><textarea id="jobText" dir="auto" rows="4" placeholder="${esc(t('jobPh'))}">${esc(ui.job)}</textarea><div id="jobBox"></div>`).querySelector('.dlg').classList.add('chk');
+  modal(t('check'), `<div id="checkBox"></div><div class="sh">${t('job')}</div><textarea id="jobText" dir="auto" rows="4" placeholder="${esc(t('jobPh'))}">${esc(ui.job)}</textarea><div id="jobBox"></div><button class="btn ghost" data-act="atsview">${ic('file')}${T[ui.lang].ck.atsView}</button>`).querySelector('.dlg').classList.add('chk');
   placeCheck(); renderCheck();
 }
 const SECNAME = s => s === 'p' ? t('personal') : secTitle(s);
@@ -352,22 +357,26 @@ function renderCheck() {
   '';
   renderJob();
 }
-const STOP = new Set(('the and for with you your our are will have has this that from into able ability work working team teams strong good great excellent knowledge experience years year plus nice must should required requirements preferred candidate candidates role position job hiring looking join company apply including skills skill responsibilities qualifications degree using use etc about who what such other least well more new based field related relevant understanding opportunity minimum bachelor description full time part remote salary benefits environment ideal also can all any per within across help build develop developer engineer support provide ensure manage we us is in on of to a an or as at by be it its they their them who if not but than then there these those will would' +
+const STOP = new Set(('need needed seeking front end the and for with you your our are will have has this that from into able ability work working team teams strong good great excellent knowledge experience years year plus nice must should required requirements preferred candidate candidates role position job hiring looking join company apply including skills skill responsibilities qualifications degree using use etc about who what such other least well more new based field related relevant understanding opportunity minimum bachelor description full time part remote salary benefits environment ideal also can all any per within across help build develop developer engineer support provide ensure manage we us is in on of to a an or as at by be it its they their them who if not but than then there these those will would' +
   ' amman jordan irbid zarqa aqaba dubai riyadh communication ضمن خلال حول جميع لديه لديها في من على الى إلى عن مع او أو هذا هذه التي الذي الذين ان أن كان يكون لدى لدي خبرة سنوات سنة عمل فريق مهارات القدرة قدرة ممتاز ممتازة جيد جيدة متطلبات مطلوب نبحث انضمام شركة وظيفة المرشح مرشح يفضل يجب معرفة إجادة اجادة يتقن إتقان اتقان عمان الأردن الاردن العمل الفريق المهارات الشركة الوظيفة المعرفة الخبرة').split(' ').map(Parse.norm));
+const SYN = Object.fromEntries('js javascript|ts typescript|reactjs react|react.js react|nodejs node|node.js node|vuejs vue|vue.js vue|py python|ml machine|ai ذكاء|k8s kubernetes|postgres postgresql|mssql sql|ms excel|جافاسكربت javascript|بايثون python|اكسل excel|رياكت react|جافا java'.split('|').map(x => x.split(' ')));
 function renderJob() {
   const box = $('#jobBox'); if (!box) return;
   const job = ui.job.trim(); if (!job) { box.innerHTML = ''; return; }
-  const key = w => { let k = Parse.norm(w).replace(/[.]+$/, ''); if (/^و\S{3,}/.test(k) && STOP.has(k.slice(1))) k = k.slice(1); return k; };
-  const cv = ' ' + strings(doc).map(([v]) => Parse.norm(v)).join(' ').replace(/[^\p{L}\p{N}+#.]+/gu, ' ') + ' ';
+  const key = w => { let k = Parse.norm(w.replace(/\p{M}/gu, '')).replace(/[.]+$/, ''); k = SYN[k] || k; if (/^و\S{3,}/.test(k) && STOP.has(k.slice(1))) k = k.slice(1); return k; };
+  const stem = k => /^[a-z0-9+#.]+$/.test(k) ? k : k.replace(/^(?:وال|بال|لل|فال|ال|و)(?=\S{3})/, '').replace(/(?:ات|ين|ون|يه|ه)$/, '').replace(/(?<=\S{3})ي$/, '');
+  const cvW = new Set(strings(doc).flatMap(([v]) => v.match(/[\p{L}\p{M}\p{N}+#.]+/gu) || []).map(w => stem(key(w))));
   const seen = new Map();
-  for (const w of job.match(/[\p{L}\p{N}+#.]+/gu) || []) {
+  for (const w of job.match(/[\p{L}\p{M}\p{N}+#.]+/gu) || []) {
     const k = key(w); if (STOP.has(k) || STOP.has(k.replace(/^ال/, '')) || /^\d/.test(k) || (k.length < 3 && !/[+#]/.test(k) && !/^[A-Z]{2}$/.test(w))) continue;
     const e = seen.get(k) || { w: w.replace(/\.+$/, ''), n: 0 }; e.n++; seen.set(k, e);
   }
   const top = [...seen.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 24);
-  const hit = top.filter(([k]) => cv.includes(' ' + k + ' ') || cv.includes(' ال' + k + ' ') || cv.includes(' ' + k.replace(/^ال/, '') + ' '));
+  const hit = top.filter(([k]) => cvW.has(stem(k)));
   const pct = top.length ? Math.round(hit.length / top.length * 100) : 0;
-  box.innerHTML = `<p style="margin:8px 0 2px;font-weight:600">${pct}% ${t('jobScore')}</p><div class="kw">${top.map(([k, e]) => `<span class="${hit.some(h => h[0] === k) ? 'hit' : ''}">${esc(e.w)}</span>`).join('')}</div>`;
+  const jobAr = (job.match(/\p{Script=Arabic}/gu) || []).length > (job.match(/[A-Za-z]/g) || []).length;
+  const ck = T[ui.lang].ck, lang = jobAr === (doc.lang === 'ar') ? '' : `<p class="note warn" style="margin:8px 0">${esc(jobAr ? ck.atsLangAr : ck.atsLang)} <button class="btn sm" data-act="translate">${t('translate')}</button></p>`;
+  box.innerHTML = `${lang}<p style="margin:8px 0 2px;font-weight:600">${pct}% ${t('jobScore')}</p><div class="kw">${top.map(([k, e]) => `<span class="${hit.some(h => h[0] === k) ? 'hit' : ''}">${esc(e.w)}</span>`).join('')}</div>`;
 }
 
 /* ---------- shell ---------- */
@@ -623,6 +632,9 @@ const ACT = {
   },
   sdel: el => { const s = el.dataset.s; doc.order = doc.order.filter(x => x !== s); delete doc.cust[s]; delete doc.titles[s]; persist(); renderLeft(); schedulePage(); },
   check: scanCV,
+  atsclassic: (el, e) => { e && e.stopPropagation(); doc.template = 'classic'; persist(); renderRight(); renderPage(); setTimeout(renderCheck, 50); },
+  atsview: () => { const txt = [...$$('#sheets .page')].map(p => p.innerText.replace(/\n{3,}/g, '\n\n').trim()).join('\n\n'); const ck = T[ui.lang].ck;
+    modal(ck.atsViewT, `<p style="margin:0;color:var(--mut)">${esc(ck.atsViewHint)}</p><div style="max-height:55vh;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-size:12.5px;line-height:1.6;text-align:${doc.lang === 'ar' ? 'right' : 'left'}">${txt.split('\n').map(l => `<div dir="auto">${esc(l) || '&nbsp;'}</div>`).join('')}</div>`).querySelector('.dlg').classList.add('wide'); },
   dropjunk: (el, e) => { e && e.stopPropagation(); doc.exp = doc.exp.filter(x => !isJunk(x)); persist(); renderLeft(); schedulePage(); renderCheck(); },
   docx: () => { closeModal(); exportDocx(); },
   print: () => { closeModal(); printPdf(); },

@@ -47,7 +47,7 @@ const T = {
     open: 'فتح', dup: 'نسخ', backup: 'تنزيل نسخة احتياطية', restore: 'استيراد نسخة احتياطية', imported: 'مستوردة', sure: 'متأكد؟', copySuffix: ' (نسخة)', badBackup: 'هذا الملف مش نسخة احتياطية من بصمة. ما تغيّر شي.', restored: n => `تم استيراد ${n} سيرة.`,
     trTitle: 'ترجمة السيرة', onT: 'ترجمة أونلاين', onQ: 'في إنترنت، فبنقدر نترجم عن طريق خدمة ترجمة Google أونلاين (أدق)، بس نص السيرة رح ينبعت إلهم. بتوافق؟', onYes: 'ترجم أونلاين', onLocal: 'ترجم محليًا', onWork: 'جاري الترجمة أونلاين…', onFail: 'ما قدرنا نوصل لخدمة الترجمة (تأكد من الإنترنت وجرب كمان شوي).', trWork: 'جاري الترجمة داخل متصفحك…', trDl: 'المتصفح بنزّل ملف الترجمة (مرة وحدة)…', trNo: 'ما في إنترنت، وهالمتصفح ما فيه ترجمة محلية (موجودة بـ Google Chrome). اتصل بالنت وجرّب مرة تانية. هلأ عملتلك نسخة جديدة عناوينها مترجمة، بس الكلام نفسه لازم تترجمه بإيدك.', trTimeout: 'الترجمة طوّلت كثير فوقفتها. عملتلك نسخة عناوينها مترجمة، والكلام الباقي ترجمه بإيدك.', trDone: 'تمت الترجمة بنسخة جديدة. راجع الأسماء والمصطلحات.', trLeft: n => `${n} نص لسا بالعربي، شوف فحص السيرة.`,
     langSwitchT: 'تغيير لغة السيرة', langSwitchQ: 'محتوى السيرة مكتوب بلغة ثانية. شو بتحب؟', trCopy: 'ترجمة لنسخة جديدة', onlyLabels: 'غيّر العناوين بس',
-    ck: { name: 'أضف اسمك الكامل', title: 'أضف المسمى الوظيفي', contact: 'أضف إيميل أو رقم هاتف', summary: 'أضف نبذة قصيرة عنك', summaryLong: 'النبذة طويلة، خليها 2-4 جمل', expEdu: 'أضف خبرة أو تعليم', dates: 'تواريخ ناقصة', org: 'اسم الجهة ناقص', longB: 'نقطة طويلة، اختصرها', skills: 'أضف 3 مهارات على الأقل', foreign: 'نص بلغة ثانية', pages: 'السيرة أطول من صفحتين', and: ' و', junk: 'أسطر مقطوعة دخلت كوظائف', junkFix: 'احذفها' , role: 'المسمى الوظيفي ناقص', atsStray: 'حرف أو رمز زايد ممكن يلخبط الـATS', atsLong: 'نص طويل بخانة قصيرة (غالبًا مكانه النبذة أو الإنجازات)', atsOk: 'سيرتك مقروءة صح لأنظمة الـATS', atsBad: n => `في ${n} أشياء ممكن تلخبط أنظمة الـATS، اضغط على أي وحدة عشان تصلحها:`, atsCols: 'القالب بعمودين، وبعض أنظمة الـATS بتقرأه بترتيب غلط', atsColsFix: 'حوّل للكلاسيكي', atsTitle: 'عنوان قسم غير معروف، أنظمة الـATS ممكن ما تتعرف عليه', atsSym: 'رموز أو إيموجي بعض أنظمة الـATS ما بتقرأها', atsLang: 'الإعلان بالإنجليزي وسيرتك عربي. قدّم بنسخة إنجليزية عشان أنظمة الـATS تطابقها.', atsLangAr: 'الإعلان بالعربي وسيرتك إنجليزي. قدّم بنسخة عربية.', atsView: 'شوف سيرتك بعيون الـATS', atsViewT: 'هيك بيقرأ نظام الـATS سيرتك', atsViewHint: 'أنظمة التوظيف بتقرأ السيرة كنص عادي من فوق لتحت. إذا الكلام هون مرتب، بتنقرأ صح عندهم.' } },
+    ck: { name: 'أضف اسمك الكامل', title: 'أضف المسمى الوظيفي', contact: 'أضف إيميل أو رقم هاتف', summary: 'أضف نبذة قصيرة عنك', summaryLong: 'النبذة طويلة، خليها 2-4 جمل', expEdu: 'أضف خبرة أو تعليم', dates: 'تواريخ ناقصة', org: 'اسم الجهة ناقص', longB: 'نقطة طويلة، اختصرها', skills: 'أضف 3 مهارات على الأقل', foreign: 'نص بلغة ثانية', pages: 'السيرة أطول من صفحتين', and: ' و', junk: 'أسطر مقطوعة دخلت كوظائف', junkFix: 'احذفها' , role: 'المسمى الوظيفي ناقص', atsStray: 'حرف أو رمز زايد ممكن يلخبط الـATS', atsLong: 'نص طويل بخانة قصيرة (غالبًا مكانه النبذة أو الإنجازات)', atsOk: 'سيرتك مقروءة صح لأنظمة الـATS', atsBad: n => `في ${n} أشياء ممكن تلخبط أنظمة الـATS، اضغط على أي وحدة عشان تصلحها:`, dragHint: 'اسحب عشان تغيّر الترتيب', atsCols: 'القالب بعمودين، وبعض أنظمة الـATS بتقرأه بترتيب غلط', atsColsFix: 'حوّل للكلاسيكي', atsTitle: 'عنوان قسم غير معروف، أنظمة الـATS ممكن ما تتعرف عليه', atsSym: 'رموز أو إيموجي بعض أنظمة الـATS ما بتقرأها', atsLang: 'الإعلان بالإنجليزي وسيرتك عربي. قدّم بنسخة إنجليزية عشان أنظمة الـATS تطابقها.', atsLangAr: 'الإعلان بالعربي وسيرتك إنجليزي. قدّم بنسخة عربية.', atsView: 'شوف سيرتك بعيون الـATS', atsViewT: 'هيك بيقرأ نظام الـATS سيرتك', atsViewHint: 'أنظمة التوظيف بتقرأ السيرة كنص عادي من فوق لتحت. إذا الكلام هون مرتب، بتنقرأ صح عندهم.' } },
   en: { app: 'Basma', untitled: 'Untitled resume', saved: 'Saved on this device', newCv: 'New resume', library: 'My resumes', upload: 'Upload a CV (PDF / Word / text)', uiLang: 'العربية', theme: 'Dark / light',
     content: 'Content', preview: 'Preview', design: 'Design', download: 'Download PDF', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Fit to screen', translate: 'Translate into a copy in the other language', cvLang: 'CV language',
     writeTitle: 'Describe yourself, Basma organises it', writeHint: 'Write freely: name, age, studies, jobs, certificates, courses, languages and hobbies. Basma understands it and splits it into CV sections.',
@@ -64,7 +64,7 @@ const T = {
     open: 'Open', dup: 'Duplicate', backup: 'Download backup', restore: 'Import backup', imported: 'imported', sure: 'Sure?', copySuffix: ' (copy)', badBackup: 'This is not a Basma backup. Nothing changed.', restored: n => `Imported ${n} resume(s).`,
     trTitle: 'Translate CV', onT: 'Online translation', onQ: 'You are online, so we can translate with Google’s online service (more accurate), but your CV text will be sent to it. OK?', onYes: 'Translate online', onLocal: 'Translate locally', onWork: 'Translating online…', onFail: 'Couldn’t reach the translation service (check your connection and try again).', trWork: 'Translating inside your browser…', trDl: 'Your browser is downloading the language pack (once)…', trNo: 'You\'re offline and this browser has no local translator (Google Chrome has one). Connect and try again. For now I made a new copy with translated headings; translate the text yourself.', trTimeout: 'Translation took too long, so I stopped it. The copy has translated headings and the CV check flags the rest.', trDone: 'Translated into a new copy. Review names and terms.', trLeft: n => `${n} text(s) still in Arabic — see CV check.`,
     langSwitchT: 'Change CV language', langSwitchQ: 'The content is written in the other language. What would you like?', trCopy: 'Translate to a new copy', onlyLabels: 'Only switch headings',
-    ck: { name: 'Add your full name', title: 'Add a job title', contact: 'Add an email or phone', summary: 'Add a short summary', summaryLong: 'Summary is long; keep it to 2–4 sentences', expEdu: 'Add experience or education', dates: 'Missing dates', org: 'Missing company', longB: 'Long bullet; shorten it', skills: 'Add at least 3 skills', foreign: 'Text in another language', pages: 'CV is longer than 2 pages', and: ' & ', junk: 'broken lines saved as jobs', junkFix: 'Delete them', role: 'Missing job title', atsStray: 'ATS: stray letter or symbol', atsLong: 'ATS: long text in a short field (it likely belongs in the summary or bullets)', atsOk: 'Your CV reads correctly for ATS', atsBad: n => `${n} thing(s) may confuse an ATS. Click one to fix it:`, atsCols: 'ATS: two-column layout; some hiring systems read it out of order', atsColsFix: 'Use Classic', atsTitle: 'ATS: unusual heading, systems may not recognise it', atsSym: 'ATS: symbols or emoji some systems can’t read', atsLang: 'ATS: the ad is in English but your CV is Arabic. Apply with an English copy.', atsLangAr: 'ATS: the ad is in Arabic but your CV is English. Apply with an Arabic copy.', atsView: 'See what an ATS reads', atsViewT: 'What an ATS reads', atsViewHint: 'Hiring systems read your CV as plain text, top to bottom. If it reads in order here, it will read well there.' } },
+    ck: { name: 'Add your full name', title: 'Add a job title', contact: 'Add an email or phone', summary: 'Add a short summary', summaryLong: 'Summary is long; keep it to 2–4 sentences', expEdu: 'Add experience or education', dates: 'Missing dates', org: 'Missing company', longB: 'Long bullet; shorten it', skills: 'Add at least 3 skills', foreign: 'Text in another language', pages: 'CV is longer than 2 pages', and: ' & ', junk: 'broken lines saved as jobs', junkFix: 'Delete them', role: 'Missing job title', atsStray: 'ATS: stray letter or symbol', atsLong: 'ATS: long text in a short field (it likely belongs in the summary or bullets)', atsOk: 'Your CV reads correctly for ATS', atsBad: n => `${n} thing(s) may confuse an ATS. Click one to fix it:`, dragHint: 'Drag to reorder', atsCols: 'ATS: two-column layout; some hiring systems read it out of order', atsColsFix: 'Use Classic', atsTitle: 'ATS: unusual heading, systems may not recognise it', atsSym: 'ATS: symbols or emoji some systems can’t read', atsLang: 'ATS: the ad is in English but your CV is Arabic. Apply with an English copy.', atsLangAr: 'ATS: the ad is in Arabic but your CV is English. Apply with an Arabic copy.', atsView: 'See what an ATS reads', atsViewT: 'What an ATS reads', atsViewHint: 'Hiring systems read your CV as plain text, top to bottom. If it reads in order here, it will read well there.' } },
 };
 const LBL = {
   ar: { summary: 'نبذة مهنية', exp: 'الخبرات العملية', edu: 'التعليم', projects: 'المشاريع', skills: 'المهارات', certs: 'الشهادات', courses: 'الدورات التدريبية', langs: 'اللغات', hobbies: 'الهوايات والاهتمامات', name: 'الاسم الكامل', title: 'المسمى الوظيفي', present: 'حتى الآن', age: n => `العمر ${n}` },
@@ -796,6 +796,57 @@ $('#fileIn').addEventListener('change', async e => { const f = e.target.files[0]
 // Drag & drop a CV file anywhere.
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) handleFile(f); });
+/* ---------- drag to reorder, right on the page ---------- */
+// A grip shows beside the section or entry under the pointer (or the one tapped on a phone); drag it up or down to move it.
+const grip = Object.assign(document.createElement('button'), { className: 'grip', innerHTML: '⋮⋮' }), dropLine = Object.assign(document.createElement('div'), { className: 'dropline' });
+$('#canvas').append(grip, dropLine);
+// A page block is a whole section (by its key) or one entry of a list (by the list path and its index).
+const blockOf = el => {
+  const it = el.closest?.('#sheets .it'); if (it) { const m = it.querySelector('[data-f]')?.dataset.f.match(/^(.+)\.(\d+)\.[^.]+$/); if (m) return { el: it, list: m[1], i: +m[2] }; }
+  const sc = el.closest?.('#sheets section[data-s]'); if (sc && doc.order.includes(sc.dataset.s)) return { el: sc, s: sc.dataset.s };
+  return null;
+};
+const same = (a, b) => !!(a && b && (a.s ? a.s === b.s : a.list === b.list && a.i === b.i));
+const blocksLike = b => b.s
+  ? $$('#sheets section[data-s]').filter(e => doc.order.includes(e.dataset.s)).map(e => ({ el: e, s: e.dataset.s }))
+  : $$('#sheets .it').map(blockOf).filter(x => x && x.list === b.list);
+const inCanvas = r => { const cv = $('#canvas'), c = cv.getBoundingClientRect(); return { x: r.left - c.left + cv.scrollLeft, y: r.top - c.top + cv.scrollTop, w: r.width, h: r.height }; };
+let hoverB = null, drag = null;
+function showGrip(b) {
+  if (drag) return;
+  hoverB = b; if (!b) { grip.style.display = 'none'; return; }
+  const r = inCanvas(b.el.getBoundingClientRect()), rtl = doc.lang === 'ar';
+  grip.title = t('dragHint'); grip.style.cssText = `display:flex;top:${r.y}px;left:${rtl ? r.x + r.w + 4 : r.x - 26}px`;
+}
+$('#canvas').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && e.target !== grip) showGrip(blockOf(e.target)); });
+$('#canvas').addEventListener('pointerdown', e => { if (e.target !== grip && e.pointerType !== 'mouse') showGrip(blockOf(e.target)); });
+grip.addEventListener('pointerdown', e => {
+  if (!hoverB) return; e.preventDefault(); grip.setPointerCapture(e.pointerId);
+  drag = { b: hoverB, all: blocksLike(hoverB), to: null };
+  drag.all.filter(x => same(x, hoverB)).forEach(x => x.el.classList.add('dragging'));
+});
+grip.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const cv = $('#canvas'), c = cv.getBoundingClientRect();
+  if (e.clientY < c.top + 40) cv.scrollTop -= 12; else if (e.clientY > c.bottom - 90) cv.scrollTop += 12;
+  let best = null;
+  drag.all.forEach(x => { const r = x.el.getBoundingClientRect(); if (!r.height) return; const mid = r.top + r.height / 2, d = Math.abs(e.clientY - mid); if (!best || d < best.d) best = { d, x, r, after: e.clientY > mid }; });
+  if (!best) return;
+  const r = inCanvas(best.r); drag.to = { x: best.x, after: best.after };
+  grip.style.top = (e.clientY - c.top + cv.scrollTop - 11) + 'px';
+  dropLine.style.cssText = `display:block;left:${r.x}px;width:${r.w}px;top:${(best.after ? r.y + r.h : r.y) - 2}px`;
+});
+const endDrag = () => {
+  if (!drag) return;
+  const { b, to } = drag; drag = null; dropLine.style.display = 'none'; grip.style.display = 'none';
+  $$('#sheets .dragging').forEach(el => el.classList.remove('dragging'));
+  if (!to || same(to.x, b)) return;
+  if (b.s) { const o = doc.order.filter(x => x !== b.s); o.splice(o.indexOf(to.x.s) + (to.after ? 1 : 0), 0, b.s); doc.order = o; }
+  else { const a = getP(doc, b.list), [v] = a.splice(b.i, 1), j = to.x.i - (to.x.i > b.i ? 1 : 0) + (to.after ? 1 : 0); a.splice(j, 0, v); }
+  persist(); renderLeft(); renderPage(); refreshCheck();
+};
+grip.addEventListener('pointerup', endDrag);
+grip.addEventListener('pointercancel', endDrag);
 new ResizeObserver(() => layout()).observe($('#canvas'));
 document.fonts?.ready.then(layout);
 renderAll();
